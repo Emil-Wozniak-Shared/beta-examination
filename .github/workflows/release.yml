@@ -1,8 +1,9 @@
 name: Release
 
-# Started by hand (Actions → Release → Run workflow) for an existing tag, e.g. to add the
-# macOS build. Linux and Windows artifacts are normally published from a Linux machine with
-# scripts/release.sh, which creates the tag; this workflow does not run on tags by itself.
+# Started by hand: Actions → Release → Run workflow, choose the branch and enter the tag.
+# If the tag exists (e.g. created by scripts/release.sh), that commit is built and the files
+# are added to its release. If not, the tag and the release are created on the chosen branch.
+# Builds installers for Linux, Windows and macOS (.app/.dmg needs a Mac runner).
 on:
   workflow_dispatch:
     inputs:
@@ -13,9 +14,36 @@ on:
 permissions:
   contents: write
 
+env:
+  TAG: ${{ inputs.tag }}
+  GH_TOKEN: ${{ github.token }}
+
 jobs:
+  release:
+    name: tag and release
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.tag.outputs.sha }}
+    steps:
+      - id: tag
+        name: Create the tag and release if missing
+        run: |
+          set -euo pipefail
+          if sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/tags/$TAG" -q .sha 2>/dev/null); then
+            echo "tag $TAG exists at $sha"
+          else
+            sha=$GITHUB_SHA
+            echo "creating tag $TAG at $sha ($GITHUB_REF_NAME)"
+          fi
+          if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$sha" \
+              --title "Beta Examination ${TAG#v}" --generate-notes
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
   package:
     name: package (${{ matrix.os }})
+    needs: release
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -27,10 +55,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.tag }}
+          ref: ${{ needs.release.outputs.sha }}
       - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: ${{ runner.os == 'macOS' && 'x86_64-apple-darwin,aarch64-apple-darwin' || '' }}
       - uses: Swatinem/rust-cache@v2
       - name: Linux system libraries
         if: runner.os == 'Linux'
@@ -45,19 +71,16 @@ jobs:
         run: |
           cargo build --release -p beta-cli
           mkdir -p target/packages
-          if [ "$RUNNER_OS" = "Windows" ]; then
-            7z a "target/packages/beta-cli-${{ inputs.tag }}-windows.zip" ./target/release/beta-cli.exe
-          else
-            tar czf "target/packages/beta-cli-${{ inputs.tag }}-$(echo $RUNNER_OS | tr A-Z a-z).tar.gz" -C target/release beta-cli
-          fi
-      - uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ inputs.tag }}
-          files: |
-            target/packages/*.AppImage
-            target/packages/*.deb
-            target/packages/*.msi
-            target/packages/*.exe
-            target/packages/*.dmg
-            target/packages/*.zip
-            target/packages/*.tar.gz
+          version=${TAG#v}
+          arch=$(uname -m | sed 's/arm64/aarch64/')
+          case "$RUNNER_OS" in
+            Windows) 7z a "target/packages/beta-cli-$version-windows-x64.zip" ./target/release/beta-cli.exe ;;
+            macOS) tar czf "target/packages/beta-cli-$version-macos-$arch.tar.gz" -C target/release beta-cli ;;
+            Linux) tar czf "target/packages/beta-cli-$version-linux-$arch.tar.gz" -C target/release beta-cli ;;
+          esac
+      - name: Upload to the release
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=(target/packages/*.{AppImage,deb,msi,exe,dmg,zip,tar.gz})
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber "${files[@]}"

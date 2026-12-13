@@ -197,7 +197,7 @@ Needs `podman` (or `docker`), `makepkg`, `clang` + `lld`, `cargo-xwin` (see
 (`gh auth login`). The first run builds the container image and takes longer.
 
 A macOS build (`.app`, `.dmg`) needs a Mac: run the *Release* workflow by hand on GitHub
-(Actions → Release → Run workflow, with the tag). It also adds an NSIS installer and `.msi`
+(Actions → Release → Run workflow, with the tag; if the tag does not exist yet, it is created on the chosen branch). It also adds an NSIS installer and `.msi`
 for Windows.
 
 ---
