@@ -65,7 +65,13 @@ jobs:
       - run: cargo test --workspace
       - name: Package
         working-directory: crates/beta-app
-        run: cargo packager --release
+        shell: bash
+        # cargo-packager downloads AppRun with mode 0744, which current appimagetool rejects;
+        # make the cached AppImage tools 0755 and retry once.
+        run: |
+          fix() { chmod -f 755 "$HOME"/.cache/.cargo-packager/AppImage/* 2>/dev/null || true; }
+          fix
+          cargo packager --release || { fix; cargo packager --release; }
       - name: CLI archive
         shell: bash
         run: |
