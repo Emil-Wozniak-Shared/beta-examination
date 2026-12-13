@@ -1,0 +1,25 @@
+# Profile 1 (docs/TODO.md): 2 T, 2 NSB, 2 B0, standards, samples in duplicate.
+# The standards are assumed to be the cortisol series in duplicate (as in A16_367); edit them in
+# the Run tab and save the result as a new profile if your series differs.
+name = "Profil 1 (2T, 2NSB, 2B0, próby ×2)"
+method = "RIA"
+unit = "ng/ml"
+sample_replicates = 2
+detect_empty = true
+
+[[block]]
+role = "total"
+count = 2
+
+[[block]]
+role = "nsb"
+count = 2
+
+[[block]]
+role = "b0"
+count = 2
+
+[[block]]
+role = "standard"
+doses = [1.25, 2.5, 5, 10, 20, 40, 80]
+replicates = 2

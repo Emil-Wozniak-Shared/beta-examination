@@ -1,0 +1,22 @@
+C:\mbw\results\N02.txt
+RUN INFORMATION:
+================
+CPM normalization protocol no:  2                         Fri  5-Jul-2019  0:54
+Name: H-3_96-WELLS_JUNE_2018
+
+
+*** DETECTOR EFFICIENCY NORMALIZATION
+
+
+COLUMNS:
+========
+ 	SAMPLE	POS	CCPM1	CCPM1%	
+ 	Background_1	A01	5	66.7	
+ 	Background_2	E01	6	57.7	
+ 	Normalization_1	G11	54837	0.9	
+ 	Normalization_1	G11	55006	0.9	
+DET	SQP(I)	BGND	EFF
+1	166.9	4.5	0.4787
+2	163.0	6.0	0.4801
+Total count rate:    54841.1 CCPM
+END

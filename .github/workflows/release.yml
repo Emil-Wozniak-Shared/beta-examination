@@ -1,0 +1,54 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    name: package (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04 # older glibc → wider Linux compatibility
+          - os: windows-latest
+          - os: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ runner.os == 'macOS' && 'x86_64-apple-darwin,aarch64-apple-darwin' || '' }}
+      - uses: Swatinem/rust-cache@v2
+      - name: Linux system libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libfontconfig1-dev libxkbcommon-dev
+      - run: cargo install cargo-packager --locked
+      - run: cargo test --workspace
+      - name: Package
+        working-directory: crates/beta-app
+        run: cargo packager --release
+      - name: CLI archive
+        shell: bash
+        run: |
+          cargo build --release -p beta-cli
+          mkdir -p target/packages
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            7z a "target/packages/beta-cli-${{ github.ref_name }}-windows.zip" ./target/release/beta-cli.exe
+          else
+            tar czf "target/packages/beta-cli-${{ github.ref_name }}-$(echo $RUNNER_OS | tr A-Z a-z).tar.gz" -C target/release beta-cli
+          fi
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            target/packages/*.AppImage
+            target/packages/*.deb
+            target/packages/*.msi
+            target/packages/*.exe
+            target/packages/*.dmg
+            target/packages/*.zip
+            target/packages/*.tar.gz

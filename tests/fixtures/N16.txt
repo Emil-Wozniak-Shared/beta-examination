@@ -1,0 +1,19 @@
+C:\mbw\results\N16.txt
+RUN INFORMATION:
+================
+CPM normalization protocol no: 16                         Fri  5-Jul-2019  2:18
+Name: H-3_24-WELLS_TESTOSTERON
+
+
+*** CROSSTALK NORMALIZATION
+
+
+COLUMNS:
+========
+ 	SAMPLE	POS	CCPM1	CCPM1%	
+ 	Background_1	A01	23	24.1	
+ 	Crosstalk_1	C06	0	0.0	
+ 	Normalization_1	D06	193329	0.3	
+ 	Normalization_1	D06	200702	0.3	
+Total count rate:   193351.8 CCPM
+END

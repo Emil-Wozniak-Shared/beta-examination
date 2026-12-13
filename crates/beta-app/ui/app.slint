@@ -1,0 +1,808 @@
+import { Button, LineEdit, ComboBox, CheckBox, TabWidget, ListView, ScrollView, SpinBox, GroupBox, Palette, AboutSlint } from "std-widgets.slint";
+import { Cell, TableData, Theme, SevText, GridTable, Chart, ChartPt, ChartData, Tick, PlateView, Cassette, Tile, RoleColors } from "widgets.slint";
+import { HistoryView, QcHistory, LjPt, LjLine } from "history.slint";
+
+export { QcHistory, LjPt, LjLine }
+
+export { Cell, TableData, ChartPt, ChartData, Tick, Cassette, Tile }
+
+export struct TubeRow {
+    index: int,
+    position: string,
+    role: int,
+    dose: string,
+    is-std: bool,
+    cpm: string,
+    err: string,
+    pct-b: string,
+    readout: string,
+    excluded: bool,
+    reason: string,
+    issues: string,
+    severity: int,
+}
+
+export struct SampleRow {
+    group: int,
+    number: int,
+    tubes: string,
+    label: string,
+    description: string,
+    remarks: string,
+    dilution: string,
+    cpm: string,
+    per-tube: string,
+    result: string,
+    result-severity: int,
+    cv: string,
+    cv-severity: int,
+    issues: string,
+}
+
+export struct MetaField {
+    key: string,
+    label: string,
+    value: string,
+    editable: bool,
+}
+
+export struct SettingField {
+    label: string,
+    value: string,
+}
+
+component Header inherits SevText {
+    bold: true;
+    background: Palette.alternate-background;
+}
+
+component Field inherits LineEdit {
+    in property <string> value;
+    callback commit(string);
+    text: value;
+    accepted(t) => { root.commit(t); }
+    changed has-focus => {
+        if !self.has-focus && self.text != root.value { root.commit(self.text); }
+    }
+}
+
+component TubesView inherits VerticalLayout {
+    in property <[TubeRow]> tubes;
+    in property <[string]> role-names;
+    callback set-role(int, int);
+    callback set-dose(int, string);
+    callback set-excluded(int, bool);
+    callback set-reason(int, string);
+    in property <int> suggested-count;
+    callback exclude-suggested();
+    spacing: 4px;
+
+    HorizontalLayout {
+        spacing: 8px;
+        Text {
+            text: @tr("Assign roles, standard doses and exclusions. Results update immediately. Exclusions need a reason and are saved with the project.");
+            wrap: word-wrap;
+            color: Theme.info-fg;
+            vertical-alignment: center;
+        }
+        Button {
+            text: @tr("Exclude suggested outliers") + " (" + root.suggested-count + ")";
+            enabled: root.suggested-count > 0;
+            clicked => { root.exclude-suggested(); }
+        }
+    }
+    Rectangle {
+        height: Theme.row-height;
+        clip: true;
+        background: Palette.alternate-background;
+        HorizontalLayout {
+            x: list.content-x;
+            alignment: start;
+            Header { width: 64px; text: @tr("Tube"); }
+            Header { width: 50px; text: @tr("Pos."); }
+            Header { width: 100px; text: @tr("Role"); }
+            Header { width: 80px; text: @tr("Dose"); }
+            Header { width: 70px; text: "cpm"; num: true; }
+            Header { width: 70px; text: "CCPM1%"; num: true; }
+            Header { width: 70px; text: "% B"; num: true; }
+            Header { width: 80px; text: @tr("Readout"); num: true; }
+            Header { width: 50px; text: @tr("Excl."); }
+            Header { width: 170px; text: @tr("Reason"); }
+            Header { width: 600px; text: @tr("Issues"); }
+        }
+    }
+    list := ListView {
+        vertical-stretch: 1;
+        for t in root.tubes: Rectangle {
+            height: 32px;
+            background: t.excluded ? Theme.excluded-bg : Theme.bg(t.severity);
+            HorizontalLayout {
+                alignment: start;
+                Rectangle {
+                    width: 64px;
+                    Rectangle {
+                        x: 2px;
+                        width: 6px;
+                        height: 20px;
+                        border-radius: 2px;
+                        background: RoleColors.colors[t.role];
+                    }
+                    Text { x: 12px; text: t.index; vertical-alignment: center; }
+                }
+                Text { width: 50px; text: t.position; vertical-alignment: center; }
+                ComboBox {
+                    width: 100px;
+                    model: root.role-names;
+                    current-index: t.role;
+                    selected => { root.set-role(t.index, self.current-index); }
+                }
+                Field {
+                    width: 80px;
+                    enabled: t.is-std;
+                    value: t.dose;
+                    commit(v) => { root.set-dose(t.index, v); }
+                }
+                SevText { width: 70px; text: t.cpm; num: true; severity: t.excluded ? 1 : 0; }
+                SevText { width: 70px; text: t.err; num: true; severity: 1; }
+                SevText { width: 70px; text: t.pct-b; num: true; }
+                SevText { width: 80px; text: t.readout; num: true; }
+                CheckBox {
+                    width: 50px;
+                    checked: t.excluded;
+                    toggled => { root.set-excluded(t.index, self.checked); }
+                }
+                Field {
+                    width: 170px;
+                    enabled: t.excluded;
+                    value: t.reason;
+                    placeholder-text: t.excluded ? @tr("reason") : "";
+                    commit(v) => { root.set-reason(t.index, v); }
+                }
+                SevText { width: 600px; text: t.issues; severity: t.severity; }
+            }
+        }
+    }
+}
+
+component SamplesView inherits VerticalLayout {
+    in property <[SampleRow]> samples;
+    in property <string> unit;
+    callback set-text(int, int, string);
+    callback set-dilution(int, string);
+    callback apply-dilution(int, int, string);
+    spacing: 4px;
+
+    HorizontalLayout {
+        spacing: 6px;
+        alignment: start;
+        Text { text: @tr("Set dilution for pairs"); vertical-alignment: center; }
+        from := LineEdit { width: 60px; placeholder-text: "1"; }
+        Text { text: "–"; vertical-alignment: center; }
+        to := LineEdit { width: 60px; placeholder-text: "999"; }
+        Text { text: "×"; vertical-alignment: center; }
+        dil := LineEdit { width: 70px; placeholder-text: "1"; }
+        Button {
+            text: @tr("Apply");
+            clicked => {
+                root.apply-dilution(from.text.to-float(), to.text == "" ? 100000 : to.text.to-float(), dil.text);
+            }
+        }
+    }
+    Rectangle {
+        height: Theme.row-height;
+        clip: true;
+        background: Palette.alternate-background;
+        HorizontalLayout {
+            x: list.content-x;
+            alignment: start;
+            Header { width: 45px; text: @tr("Pair"); }
+            Header { width: 70px; text: @tr("Tubes"); }
+            Header { width: 90px; text: @tr("Label"); }
+            Header { width: 160px; text: @tr("Description"); }
+            Header { width: 120px; text: @tr("Remarks"); }
+            Header { width: 60px; text: @tr("Dil."); }
+            Header { width: 90px; text: "cpm"; }
+            Header { width: 130px; text: @tr("Per tube"); }
+            Header { width: 90px; text: @tr("Result") + " [" + root.unit + "]"; num: true; }
+            Header { width: 60px; text: "c.v.%"; num: true; }
+            Header { width: 700px; text: @tr("Issues"); }
+        }
+    }
+    list := ListView {
+        vertical-stretch: 1;
+        for s in root.samples: Rectangle {
+            height: 32px;
+            HorizontalLayout {
+                alignment: start;
+                SevText { width: 45px; text: s.number; num: true; }
+                SevText { width: 70px; text: s.tubes; }
+                Field { width: 90px; value: s.label; commit(v) => { root.set-text(s.group, 0, v); } }
+                Field { width: 160px; value: s.description; commit(v) => { root.set-text(s.group, 1, v); } }
+                Field { width: 120px; value: s.remarks; commit(v) => { root.set-text(s.group, 2, v); } }
+                Field { width: 60px; value: s.dilution; commit(v) => { root.set-dilution(s.group, v); } }
+                SevText { width: 90px; text: s.cpm; }
+                SevText { width: 130px; text: s.per-tube; }
+                SevText { width: 90px; text: s.result; num: true; severity: s.result-severity; bold: true; }
+                SevText { width: 60px; text: s.cv; num: true; severity: s.cv-severity; }
+                SevText { width: 700px; text: s.issues; severity: s.result-severity; }
+            }
+        }
+    }
+}
+
+component ProfileRow inherits HorizontalLayout {
+    in property <string> label;
+    in-out property <int> value;
+    in property <int> minimum: 0;
+    in property <bool> enabled: true;
+    callback edited(int);
+    spacing: 6px;
+    Text { width: 150px; text: root.label; vertical-alignment: center; }
+    SpinBox {
+        minimum: root.minimum;
+        maximum: 96;
+        value <=> root.value;
+        enabled: root.enabled;
+        edited(v) => { root.edited(v); }
+    }
+}
+
+export component AppWindow inherits Window {
+    title: root.window-title;
+    preferred-width: 1280px;
+    preferred-height: 820px;
+    min-width: 900px;
+    min-height: 600px;
+    icon: @image-url("../assets/icon.png");
+
+    in property <string> window-title: "Beta Examination";
+    in property <string> app-version;
+    in-out property <int> current-tab;
+    in property <bool> has-assay;
+    // QC history shown without an open run (from the start screen).
+    in-out property <bool> history-only;
+    in property <string> status;
+    in property <int> status-severity;
+    in property <[Cell]> run-issues;
+
+    // Import tab
+    in property <[MetaField]> meta;
+    in property <[string]> layout-names;
+    in-out property <int> layout-index;
+    in-out property <int> replicates: 2;
+    // Profile editor (Run tab): the selected layout in its editable form.
+    in-out property <int> prof-total;
+    in-out property <int> prof-nsb;
+    in-out property <int> prof-b0;
+    in-out property <string> prof-doses;
+    in-out property <int> prof-std-reps: 2;
+    in-out property <int> prof-unused;
+    in-out property <string> prof-name;
+    in property <bool> prof-editable: true;
+    in property <[Cassette]> cassettes;
+    in property <string> file-warning;
+    in property <[string]> unit-names;
+    in property <int> std-unit-index;
+    in property <int> result-unit-index;
+    in property <string> molar-mass;
+    in property <string> reference-text;
+    in property <int> suggested-count;
+    in property <[string]> language-names: ["Polski", "English"];
+    in property <int> outlier-rule-index: 1;
+    in property <int> curve-model-index: 0;
+
+    // Tubes / samples
+    in property <[TubeRow]> tubes;
+    in property <[string]> role-names: ["T", "NSB", "B0", "STD", "S", "K", "BL", "—", "∅"];
+    in property <[SampleRow]> samples;
+    in property <string> unit: "ng/ml";
+
+    // Curve tab
+    in property <TableData> regression;
+    in property <TableData> ed-points;
+    in property <TableData> backfit;
+    in property <TableData> qc;
+    in property <TableData> summary;
+    in property <TableData> curve-points;
+    in property <ChartData> chart;
+    in property <ChartData> backfit-chart;
+
+    // Report tab
+    in property <TableData> report-samples;
+
+    // Settings tab
+    in property <[SettingField]> settings;
+    in property <bool> partial-groups: true;
+    in property <int> language-index;
+
+    callback open-run();
+    callback open-project();
+    callback save-project();
+    callback save-project-as();
+    callback export-xlsx();
+    callback export-csv();
+    callback export-html();
+    callback export-pdf();
+    callback show-report();
+    callback set-meta(string, string);
+    callback apply-layout();
+    callback layout-selected(int);
+    callback set-replicates(int);
+    callback save-profile();
+    callback set-role(int, int);
+    callback set-dose(int, string);
+    callback set-excluded(int, bool);
+    callback set-reason(int, string);
+    callback set-sample-text(int, int, string);
+    callback set-dilution(int, string);
+    callback apply-dilution(int, int, string);
+    // values, partial groups, outlier rule, curve model, save as default
+    callback apply-settings([string], bool, int, int, bool);
+    callback set-language(int);
+    callback set-units(int, int);
+    callback set-molar-mass(string);
+    callback use-reference();
+    callback clear-reference();
+    callback exclude-suggested();
+    // Click on a standard in a chart: toggle the exclusion of that tube.
+    callback chart-point-clicked(int);
+
+    forward-focus: keys;
+    keys := FocusScope {
+        key-pressed(e) => {
+            if e.modifiers.control || e.modifiers.meta {
+                if e.text == "o" { root.open-run(); return accept; }
+                if e.text == "s" { root.save-project(); return accept; }
+                if e.text == "e" { root.export-xlsx(); return accept; }
+                if e.text == "p" { root.show-report(); return accept; }
+            }
+            return reject;
+        }
+
+        VerticalLayout {
+            padding: 6px;
+            spacing: 6px;
+
+            HorizontalLayout {
+                spacing: 6px;
+                alignment: start;
+                Button { text: @tr("Open run…"); clicked => { root.open-run(); } }
+                Button { text: @tr("Open project…"); clicked => { root.open-project(); } }
+                Button { text: @tr("Save"); enabled: root.has-assay; clicked => { root.save-project(); } }
+                Button { text: @tr("Save as…"); enabled: root.has-assay; clicked => { root.save-project-as(); } }
+                Rectangle { width: 12px; }
+                Button { text: @tr("Export XLSX"); enabled: root.has-assay; clicked => { root.export-xlsx(); } }
+                Button { text: @tr("Export CSV"); enabled: root.has-assay; clicked => { root.export-csv(); } }
+                Button { text: @tr("Save report (HTML)"); enabled: root.has-assay; clicked => { root.export-html(); } }
+                Button { text: @tr("Save report (PDF)"); enabled: root.has-assay; clicked => { root.export-pdf(); } }
+                Button { text: @tr("Print report…"); enabled: root.has-assay; clicked => { root.show-report(); } }
+            }
+
+            if !root.has-assay && root.history-only: VerticalLayout {
+                vertical-stretch: 1;
+                spacing: 6px;
+                HorizontalLayout {
+                    alignment: start;
+                    spacing: 6px;
+                    Button { text: @tr("← Back"); clicked => { root.history-only = false; } }
+                    Text { text: @tr("QC history"); font-weight: 700; vertical-alignment: center; }
+                }
+                HistoryView { vertical-stretch: 1; }
+            }
+
+            if !root.has-assay && !root.history-only: Rectangle {
+                vertical-stretch: 1;
+                VerticalLayout {
+                    alignment: center;
+                    spacing: 12px;
+                    Text {
+                        text: @tr("Open a MicroBeta result file (.txt) or a saved project to start.");
+                        horizontal-alignment: center;
+                        font-size: 16px;
+                    }
+                    Text {
+                        text: @tr("Ctrl+O open · Ctrl+S save · Ctrl+E export XLSX · Ctrl+P print report");
+                        horizontal-alignment: center;
+                        color: Theme.info-fg;
+                    }
+                    HorizontalLayout {
+                        alignment: center;
+                        spacing: 8px;
+                        Button { text: @tr("Open run…"); clicked => { root.open-run(); } }
+                        Button { text: @tr("QC history"); clicked => { root.history-only = true; } }
+                    }
+                }
+            }
+
+            if root.has-assay: TabWidget {
+                vertical-stretch: 1;
+                current-index <=> root.current-tab;
+
+                Tab {
+                    title: @tr("Run");
+                    HorizontalLayout {
+                        padding: 6px;
+                        spacing: 12px;
+                        ScrollView {
+                            width: 384px;
+                            VerticalLayout {
+                                padding-right: 12px;
+                                spacing: 4px;
+                                alignment: start;
+                                for f in root.meta: HorizontalLayout {
+                                    spacing: 6px;
+                                    Text { width: 110px; text: f.label; vertical-alignment: center; }
+                                    if f.editable: Field {
+                                        value: f.value;
+                                        commit(v) => { root.set-meta(f.key, v); }
+                                    }
+                                    if !f.editable: Text { text: f.value; vertical-alignment: center; overflow: elide; }
+                                }
+                                GroupBox {
+                                    title: @tr("Plate layout (profile)");
+                                    VerticalLayout {
+                                        spacing: 6px;
+                                        layout-box := ComboBox {
+                                            model: root.layout-names;
+                                            current-index <=> root.layout-index;
+                                            selected => { root.layout-selected(self.current-index); }
+                                        }
+                                        if !root.prof-editable: Text {
+                                            text: @tr("Custom block order: edit this layout as a TOML file.");
+                                            color: Theme.info-fg;
+                                            wrap: word-wrap;
+                                        }
+                                        ProfileRow { label: "T"; value <=> root.prof-total; enabled: root.prof-editable; }
+                                        ProfileRow { label: "NSB"; value <=> root.prof-nsb; enabled: root.prof-editable; }
+                                        ProfileRow { label: "B0"; value <=> root.prof-b0; enabled: root.prof-editable; }
+                                        HorizontalLayout {
+                                            spacing: 6px;
+                                            Text { width: 150px; text: @tr("Standard doses"); vertical-alignment: center; }
+                                            LineEdit {
+                                                text <=> root.prof-doses;
+                                                enabled: root.prof-editable;
+                                                placeholder-text: "1.25; 2.5; 5 …";
+                                            }
+                                        }
+                                        ProfileRow { label: @tr("Standard replicates"); value <=> root.prof-std-reps; minimum: 1; enabled: root.prof-editable; }
+                                        ProfileRow { label: @tr("Unused after standards"); value <=> root.prof-unused; enabled: root.prof-editable; }
+                                        ProfileRow {
+                                            label: @tr("Sample replicates");
+                                            value <=> root.replicates;
+                                            minimum: 1;
+                                            // Regroups at once; roles and doses are kept.
+                                            edited(v) => { root.set-replicates(v); }
+                                        }
+                                        Button {
+                                            text: @tr("Apply layout (resets roles and doses)");
+                                            clicked => { root.apply-layout(); }
+                                        }
+                                        HorizontalLayout {
+                                            spacing: 6px;
+                                            LineEdit {
+                                                text <=> root.prof-name;
+                                                placeholder-text: @tr("Profile name");
+                                                enabled: root.prof-editable;
+                                            }
+                                            Button {
+                                                text: @tr("Save as profile");
+                                                enabled: root.prof-editable;
+                                                clicked => { root.save-profile(); }
+                                            }
+                                        }
+                                    }
+                                }
+                                GroupBox {
+                                    title: @tr("Units");
+                                    VerticalLayout {
+                                        spacing: 6px;
+                                        HorizontalLayout {
+                                            spacing: 6px;
+                                            Text { width: 110px; text: @tr("Standards"); vertical-alignment: center; }
+                                            ComboBox {
+                                                model: root.unit-names;
+                                                current-index: root.std-unit-index;
+                                                selected => { root.set-units(self.current-index, root.result-unit-index); }
+                                            }
+                                        }
+                                        HorizontalLayout {
+                                            spacing: 6px;
+                                            Text { width: 110px; text: @tr("Results"); vertical-alignment: center; }
+                                            ComboBox {
+                                                model: root.unit-names;
+                                                current-index: root.result-unit-index;
+                                                selected => { root.set-units(root.std-unit-index, self.current-index); }
+                                            }
+                                        }
+                                        HorizontalLayout {
+                                            spacing: 6px;
+                                            Text { width: 110px; text: @tr("Molar mass [g/mol]"); vertical-alignment: center; }
+                                            Field {
+                                                value: root.molar-mass;
+                                                placeholder-text: @tr("for mol units");
+                                                commit(v) => { root.set-molar-mass(v); }
+                                            }
+                                        }
+                                    }
+                                }
+                                GroupBox {
+                                    title: @tr("Standard curve");
+                                    VerticalLayout {
+                                        spacing: 6px;
+                                        Text {
+                                            text: root.reference-text == "" ? @tr("Own standards of this run") : @tr("From run:") + " " + root.reference-text;
+                                            wrap: word-wrap;
+                                        }
+                                        HorizontalLayout {
+                                            spacing: 6px;
+                                            Button {
+                                                text: @tr("Use curve from another run…");
+                                                clicked => { root.use-reference(); }
+                                            }
+                                            Button {
+                                                text: @tr("Own standards");
+                                                enabled: root.reference-text != "";
+                                                clicked => { root.clear-reference(); }
+                                            }
+                                        }
+                                    }
+                                }
+                                if root.file-warning != "": SevText {
+                                    text: root.file-warning;
+                                    severity: 2;
+                                    wrap: true;
+                                }
+                            }
+                        }
+                        VerticalLayout {
+                            spacing: 4px;
+                            Text { text: @tr("Cassettes (colour = role, red/amber frame = error/warning, faded = excluded, ∅ = empty position)"); font-weight: 700; }
+                            HorizontalLayout {
+                                spacing: 8px;
+                                alignment: start;
+                                for name[i] in root.role-names: HorizontalLayout {
+                                    spacing: 3px;
+                                    Rectangle { width: 14px; height: 14px; background: RoleColors.colors[i]; border-width: 1px; border-color: #bbb; }
+                                    Text { text: name; font-size: 11px; }
+                                }
+                            }
+                            PlateView { cassettes: root.cassettes; vertical-stretch: 1; }
+                        }
+                    }
+                }
+
+                Tab {
+                    title: @tr("Tubes");
+                    TubesView {
+                        padding: 6px;
+                        tubes: root.tubes;
+                        role-names: root.role-names;
+                        set-role(i, r) => { root.set-role(i, r); }
+                        set-dose(i, v) => { root.set-dose(i, v); }
+                        set-excluded(i, b) => { root.set-excluded(i, b); }
+                        set-reason(i, v) => { root.set-reason(i, v); }
+                        suggested-count: root.suggested-count;
+                        exclude-suggested => { root.exclude-suggested(); }
+                    }
+                }
+
+                Tab {
+                    title: @tr("Curve");
+                    HorizontalLayout {
+                        padding: 6px;
+                        spacing: 10px;
+                        ScrollView {
+                            width: 330px;
+                            VerticalLayout {
+                                spacing: 8px;
+                                alignment: start;
+                                GridTable { data: root.regression; compact: true; }
+                                GridTable { data: root.ed-points; compact: true; }
+                                GridTable { data: root.backfit; compact: true; }
+                                GridTable { data: root.qc; compact: true; }
+                            }
+                        }
+                        VerticalLayout {
+                            spacing: 8px;
+                            HorizontalLayout {
+                                spacing: 8px;
+                                Chart {
+                                    min-width: 360px;
+                                    min-height: 240px;
+                                    preferred-height: 330px;
+                                    data: root.chart;
+                                    title: @tr("Calibration curve");
+                                    x-label: @tr("dose (log scale)") + " [" + root.unit + "]";
+                                    y-label: "logit(%B)";
+                                    point-clicked(t) => { root.chart-point-clicked(t); }
+                                }
+                                VerticalLayout {
+                                width: 290px;
+                                spacing: 6px;
+                                ScrollView {
+                                    vertical-stretch: 1;
+                                    min-height: 90px;
+                                    VerticalLayout {
+                                    padding-right: 10px;
+                                    alignment: start;
+                                    spacing: 4px;
+                                    Text { text: @tr("Run issues"); font-weight: 700; }
+                                    if root.run-issues.length == 0: Text { text: @tr("No issues"); color: Theme.info-fg; }
+                                    for i in root.run-issues: SevText {
+                                        text: i.text;
+                                        severity: i.severity;
+                                        wrap: true;
+                                    }
+                                    }
+                                }
+                                Chart {
+                                    min-height: 190px;
+                                    preferred-height: 210px;
+                                    data: root.backfit-chart;
+                                    show-legend: false;
+                                    title: @tr("Readout error of the standards");
+                                    x-label: @tr("Standard point (dose)") + " [" + root.unit + "]";
+                                    y-label: @tr("Difference [%]");
+                                    point-clicked(t) => { root.chart-point-clicked(t); }
+                                }
+                                }
+                            }
+                            GridTable { data: root.summary; compact: true; }
+                            GridTable { data: root.curve-points; vertical-stretch: 1; }
+                        }
+                    }
+                }
+
+                Tab {
+                    title: @tr("Samples");
+                    SamplesView {
+                        padding: 6px;
+                        samples: root.samples;
+                        unit: root.unit;
+                        set-text(g, f, v) => { root.set-sample-text(g, f, v); }
+                        set-dilution(g, v) => { root.set-dilution(g, v); }
+                        apply-dilution(a, b, v) => { root.apply-dilution(a, b, v); }
+                    }
+                }
+
+                Tab {
+                    title: @tr("Report");
+                    VerticalLayout {
+                        padding: 6px;
+                        spacing: 6px;
+                        HorizontalLayout {
+                            spacing: 6px;
+                            alignment: start;
+                            Button { text: @tr("Print report…"); clicked => { root.show-report(); } }
+                            Button { text: @tr("Export XLSX"); clicked => { root.export-xlsx(); } }
+                            Button { text: @tr("Export CSV"); clicked => { root.export-csv(); } }
+                            Button { text: @tr("Save report (PDF)"); clicked => { root.export-pdf(); } }
+                            Text {
+                                text: @tr("“Print report…” opens the report in your web browser; “Save report (PDF)” writes a PDF file directly.");
+                                vertical-alignment: center;
+                                color: Theme.info-fg;
+                            }
+                        }
+                        GridTable { data: root.report-samples; vertical-stretch: 1; }
+                    }
+                }
+
+                Tab {
+                    title: @tr("QC history");
+                    HistoryView { padding: 6px; }
+                }
+
+                Tab {
+                    title: @tr("Settings");
+                    ScrollView {
+                        VerticalLayout {
+                            padding: 10px;
+                            spacing: 6px;
+                            alignment: start;
+                            Text { text: @tr("QC thresholds (apply to this run; “Save as default” for new runs)"); font-weight: 700; }
+                            for s[i] in root.settings: HorizontalLayout {
+                                spacing: 6px;
+                                alignment: start;
+                                Text { width: 330px; text: s.label; vertical-alignment: center; }
+                                LineEdit {
+                                    width: 100px;
+                                    text: s.value;
+                                    edited(v) => { setting-values[i] = v; }
+                                }
+                            }
+                            HorizontalLayout {
+                                spacing: 6px;
+                                alignment: start;
+                                Text { width: 330px; text: @tr("Outlier suggestions"); vertical-alignment: center; }
+                                rule := ComboBox {
+                                    width: 260px;
+                                    model: [@tr("Off"), @tr("Diff % from mean (above threshold)"), @tr("Dixon Q test, 95 % (3–10 tubes)")];
+                                    current-index: root.outlier-rule-index;
+                                }
+                            }
+                            HorizontalLayout {
+                                spacing: 6px;
+                                alignment: start;
+                                Text { width: 330px; text: @tr("Standard curve model"); vertical-alignment: center; }
+                                curve-model := ComboBox {
+                                    width: 360px;
+                                    // Order follows beta_core::CurveModel::ALL.
+                                    model: [
+                                        @tr("Log-logit, least squares (as in the workbook)"),
+                                        @tr("Log-logit, weighted (Poisson counting error)"),
+                                        @tr("4-PL (four-parameter logistic)"),
+                                        @tr("4-PL, weighted 1/cpm²"),
+                                    ];
+                                    current-index: root.curve-model-index;
+                                }
+                            }
+                            if curve-model.current-index != 0: Text {
+                                text: @tr("Results will differ from the workbook (typically by 3–9 % for 4-PL); the report names the model. See docs/FIT_STUDY.md.");
+                                color: Theme.warn-fg;
+                                wrap: word-wrap;
+                            }
+                            partial := CheckBox {
+                                text: @tr("Report a sample from its valid tubes when some replicates fail");
+                                checked: root.partial-groups;
+                            }
+                            HorizontalLayout {
+                                spacing: 6px;
+                                alignment: start;
+                                Button {
+                                    text: @tr("Apply");
+                                    clicked => { root.apply-settings(setting-values, partial.checked, rule.current-index, curve-model.current-index, false); }
+                                }
+                                Button {
+                                    text: @tr("Apply and save as default");
+                                    clicked => { root.apply-settings(setting-values, partial.checked, rule.current-index, curve-model.current-index, true); }
+                                }
+                            }
+                            Rectangle { height: 12px; }
+                            HorizontalLayout {
+                                spacing: 6px;
+                                alignment: start;
+                                Text { text: @tr("Language / Język"); vertical-alignment: center; }
+                                ComboBox {
+                                    width: 160px;
+                                    model: root.language-names;
+                                    current-index: root.language-index;
+                                    selected => { root.set-language(self.current-index); }
+                                }
+                            }
+                            Rectangle { height: 12px; }
+                            Text {
+                                text: @tr("Beta Examination — free software for evaluating MicroBeta RIA runs. Built with Slint (slint.dev).");
+                                color: Theme.info-fg;
+                                wrap: word-wrap;
+                            }
+                            Text {
+                                text: "Beta Examination " + root.app-version;
+                                color: Theme.info-fg;
+                            }
+                            HorizontalLayout {
+                                alignment: start;
+                                AboutSlint { width: 240px; height: 120px; }
+                            }
+                        }
+                    }
+                }
+            }
+
+            Rectangle {
+                height: 24px;
+                background: Theme.bg(root.status-severity);
+                Text {
+                    x: 6px;
+                    text: root.status;
+                    vertical-alignment: center;
+                    color: Theme.fg(root.status-severity);
+                    overflow: elide;
+                    width: parent.width - 12px;
+                }
+            }
+        }
+    }
+
+    // Edited copy of the settings values (LineEdits write here).
+    in-out property <[string]> setting-values;
+}

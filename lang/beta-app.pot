@@ -1,0 +1,758 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: xx\n"
+"X-Language-Name: Name of the language\n"
+
+msgid "Apply"
+msgstr ""
+
+msgid "Apply and save as default"
+msgstr ""
+
+msgid "Apply layout (resets roles and doses)"
+msgstr ""
+
+msgid "Assign roles, standard doses and exclusions. Results update immediately. Exclusions need a reason and are saved with the project."
+msgstr ""
+
+msgid "Beta Examination — free software for evaluating MicroBeta RIA runs. Built with Slint (slint.dev)."
+msgstr ""
+
+msgid "Ctrl+O open · Ctrl+S save · Ctrl+E export XLSX · Ctrl+P print report"
+msgstr ""
+
+msgid "Curve"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Diff % from mean (above threshold)"
+msgstr ""
+
+msgid "Dil."
+msgstr ""
+
+msgid "Dixon Q test, 95 % (3–10 tubes)"
+msgstr ""
+
+msgid "Dose"
+msgstr ""
+
+msgid "Excl."
+msgstr ""
+
+msgid "Exclude suggested outliers"
+msgstr ""
+
+msgid "Export CSV"
+msgstr ""
+
+msgid "Export XLSX"
+msgstr ""
+
+msgid "From run:"
+msgstr ""
+
+msgid "Issues"
+msgstr ""
+
+msgid "Label"
+msgstr ""
+
+msgid "Language / Język"
+msgstr ""
+
+msgid "Molar mass [g/mol]"
+msgstr ""
+
+msgid "No issues"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "Open a MicroBeta result file (.txt) or a saved project to start."
+msgstr ""
+
+msgid "Open project…"
+msgstr ""
+
+msgid "Open run…"
+msgstr ""
+
+msgid "Outlier suggestions"
+msgstr ""
+
+msgid "Own standards"
+msgstr ""
+
+msgid "Own standards of this run"
+msgstr ""
+
+msgid "Pair"
+msgstr ""
+
+msgid "Per tube"
+msgstr ""
+
+
+msgid "Cassettes (colour = role, red/amber frame = error/warning, faded = excluded, ∅ = empty position)"
+msgstr ""
+
+msgid "Pos."
+msgstr ""
+
+msgid "Print report…"
+msgstr ""
+
+msgid "QC thresholds (apply to this run; “Save as default” for new runs)"
+msgstr ""
+
+msgid "Readout"
+msgstr ""
+
+msgid "Reason"
+msgstr ""
+
+msgid "Remarks"
+msgstr ""
+
+msgid "Report"
+msgstr ""
+
+msgid "Report a sample from its valid tubes when some replicates fail"
+msgstr ""
+
+msgid "Result"
+msgstr ""
+
+msgid "Results"
+msgstr ""
+
+msgid "Role"
+msgstr ""
+
+msgid "Run"
+msgstr ""
+
+msgid "Run issues"
+msgstr ""
+
+msgid "Sample replicates"
+msgstr ""
+
+msgid "Samples"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Save as…"
+msgstr ""
+
+msgid "Save report (HTML)"
+msgstr ""
+
+msgid "Set dilution for pairs"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Standard curve"
+msgstr ""
+
+msgid "Standards"
+msgstr ""
+
+msgid "“Print report…” opens the report in your web browser; “Save report (PDF)” writes a PDF file directly."
+msgstr ""
+
+msgid "Tube"
+msgstr ""
+
+msgid "Tubes"
+msgstr ""
+
+msgid "Units"
+msgstr ""
+
+msgid "Use curve from another run…"
+msgstr ""
+
+msgid "dose (log scale)"
+msgstr ""
+
+msgid "for mol units"
+msgstr ""
+
+msgid "reason"
+msgstr ""
+
+msgid "Plate layout (profile)"
+msgstr ""
+
+msgid "Custom block order: edit this layout as a TOML file."
+msgstr ""
+
+msgid "Standard doses"
+msgstr ""
+
+msgid "Standard replicates"
+msgstr ""
+
+msgid "Unused after standards"
+msgstr ""
+
+msgid "Profile name"
+msgstr ""
+
+msgid "Save as profile"
+msgstr ""
+
+msgid "Standard curve model"
+msgstr ""
+
+msgid "Log-logit, least squares (as in the workbook)"
+msgstr ""
+
+msgid "Log-logit, weighted (Poisson counting error)"
+msgstr ""
+
+msgid "4-PL (four-parameter logistic)"
+msgstr ""
+
+msgid "4-PL, weighted 1/cpm²"
+msgstr ""
+
+msgid "Results will differ from the workbook (typically by 3–9 % for 4-PL); the report names the model. See docs/FIT_STUDY.md."
+msgstr ""
+
+# QC history (ui/history.slint)
+
+msgid "QC history"
+msgstr ""
+
+msgid "← Back"
+msgstr ""
+
+msgid "Add current run"
+msgstr ""
+
+msgid "Add files…"
+msgstr ""
+
+msgid "Remove run"
+msgstr ""
+
+msgid "Metric"
+msgstr ""
+
+msgid "Target"
+msgstr ""
+
+msgid "Baseline: first runs"
+msgstr ""
+
+msgid "Fixed mean and SD"
+msgstr ""
+
+msgid "all"
+msgstr ""
+
+msgid "No runs in the QC history yet. Add the open run or evaluate counter files with “Add files…”."
+msgstr ""
+
+# Native PDF export
+
+msgid "Save report (PDF)"
+msgstr ""
+
+# Charts (widgets.slint)
+
+msgid "used in the fit"
+msgstr ""
+
+msgid "dropped (cpm ≥ B0 or ≤ NSB)"
+msgstr ""
+
+msgid "excluded"
+msgstr ""
+
+msgid "Click: exclude this tube"
+msgstr ""
+
+msgid "Click: include this tube again"
+msgstr ""
+
+# --- Texts generated in Rust (beta-core, beta-io, beta-app/src) ---
+
+msgid "4-PL"
+msgstr ""
+
+msgid "4-PL weighted"
+msgstr ""
+
+msgid "All thresholds must be numbers."
+msgstr ""
+
+msgid "Analyte"
+msgstr ""
+
+msgid "Assay date"
+msgstr ""
+
+msgid "Assay report"
+msgstr ""
+
+msgid "B0 − NSB ≤ 0"
+msgstr ""
+
+msgid "B0/T % (net)"
+msgstr ""
+
+msgid "Blank tubes differ from NSB"
+msgstr ""
+
+msgid "Calculation"
+msgstr ""
+
+msgid "Calibration curve"
+msgstr ""
+
+msgid "Calibration from another run"
+msgstr ""
+
+msgid "Characteristic points"
+msgstr ""
+
+msgid "Check"
+msgstr ""
+
+msgid "Choose a layout."
+msgstr ""
+
+msgid "Corrected"
+msgstr ""
+
+msgid "Counted"
+msgstr ""
+
+msgid "Curve model differs from the workbook"
+msgstr ""
+
+msgid "Dilution"
+msgstr ""
+
+msgid "Empty cassette position: cpm below"
+msgstr ""
+
+msgid "Enter a profile name."
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "Excluded"
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "Flags"
+msgstr ""
+
+msgid "Generated by"
+msgstr ""
+
+msgid "Group"
+msgstr ""
+
+msgid "Group has no valid tubes"
+msgstr ""
+
+msgid "High CV%"
+msgstr ""
+
+msgid "Invalid dilution"
+msgstr ""
+
+msgid "Invalid molar mass"
+msgstr ""
+
+msgid "Invalid standard dose"
+msgstr ""
+
+msgid "Invalid unit conversion"
+msgstr ""
+
+msgid "Layout"
+msgstr ""
+
+msgid "Limit"
+msgstr ""
+
+msgid "Max B0/T % (net)"
+msgstr ""
+
+msgid "Max NSB/T %"
+msgstr ""
+
+msgid "Max blank vs NSB difference %"
+msgstr ""
+
+msgid "Max c.v. % of replicates (T, NSB, B0, samples)"
+msgstr ""
+
+msgid "Max readout error %"
+msgstr ""
+
+msgid "Max |Diff %| of a replicate from its mean"
+msgstr ""
+
+msgid "Mean"
+msgstr ""
+
+msgid "Mean c.v. %"
+msgstr ""
+
+msgid "Mean cpm"
+msgstr ""
+
+msgid "Mean recovery"
+msgstr ""
+
+msgid "Method"
+msgstr ""
+
+msgid "Min B0/T % (net)"
+msgstr ""
+
+msgid "Minimum |r| of regression"
+msgstr ""
+
+msgid "Missing cpm"
+msgstr ""
+
+msgid "Model"
+msgstr ""
+
+msgid "Molar mass"
+msgstr ""
+
+msgid "NSB/T %"
+msgstr ""
+
+msgid "No configuration folder."
+msgstr ""
+
+msgid "No standard curve"
+msgstr ""
+
+msgid "Not computable"
+msgstr ""
+
+msgid "Opened report"
+msgstr ""
+
+msgid "Outside standard range (extrapolated)"
+msgstr ""
+
+msgid "Point"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "Possibly an empty position (no tube; set role ∅)"
+msgstr ""
+
+msgid "Print / Save as PDF"
+msgstr ""
+
+msgid "Printout"
+msgstr ""
+
+msgid "Profile saved:"
+msgstr ""
+
+msgid "Protocol"
+msgstr ""
+
+msgid "QC"
+msgstr ""
+
+msgid "QC criterion failed"
+msgstr ""
+
+msgid "Readout error %"
+msgstr ""
+
+msgid "Ready. Open a counter file (Ctrl+O)."
+msgstr ""
+
+msgid "Reference curve"
+msgstr ""
+
+msgid "Regression parameters"
+msgstr ""
+
+msgid "Replicate outlier"
+msgstr ""
+
+msgid "Result from incomplete replicate group"
+msgstr ""
+
+msgid "Result unit"
+msgstr ""
+
+msgid "SD c.v. %"
+msgstr ""
+
+msgid "SD recovery"
+msgstr ""
+
+msgid "Saved"
+msgstr ""
+
+msgid "Species"
+msgstr ""
+
+msgid "Standard doses must be numbers > 0 separated by semicolons:"
+msgstr ""
+
+msgid "Standard dropped from fit"
+msgstr ""
+
+msgid "Standards back-fit"
+msgstr ""
+
+msgid "Standards unit"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Summary"
+msgstr ""
+
+msgid "The current project has unsaved changes. Discard them?"
+msgstr ""
+
+msgid "This is the name of a built-in layout. Enter a different profile name."
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+msgid "Unit"
+msgstr ""
+
+msgid "Unsaved changes"
+msgstr ""
+
+msgid "Value"
+msgstr ""
+
+msgid "Warning: the PLATES section differs from the COLUMNS table (file edited?). COLUMNS values are used."
+msgstr ""
+
+msgid "Written"
+msgstr ""
+
+msgid "bottom, %B"
+msgstr ""
+
+msgid "c.v. % B0"
+msgstr ""
+
+msgid "c.v. % NSB"
+msgstr ""
+
+msgid "c.v. % Total"
+msgstr ""
+
+msgid "cpm ≤ NSB (above curve, > max)"
+msgstr ""
+
+msgid "cpm ≥ B0 (below curve, < LoD)"
+msgstr ""
+
+msgid "excluded manually"
+msgstr ""
+
+msgid "fail"
+msgstr ""
+
+msgid "log-logit (workbook)"
+msgstr ""
+
+msgid "log-logit linearity"
+msgstr ""
+
+msgid "log-logit weighted"
+msgstr ""
+
+msgid "log-logit, least squares (as in the workbook)"
+msgstr ""
+
+msgid "log-logit, weighted (Poisson counting error)"
+msgstr ""
+
+msgid "n/a"
+msgstr ""
+
+msgid "no curve"
+msgstr ""
+
+msgid "no result:"
+msgstr ""
+
+msgid "pass"
+msgstr ""
+
+msgid "run issues:"
+msgstr ""
+
+msgid "samples"
+msgstr ""
+
+msgid "slope"
+msgstr ""
+
+msgid "suggested outlier"
+msgstr ""
+
+msgid "top, %B"
+msgstr ""
+
+msgid "with warnings:"
+msgstr ""
+
+msgid "|r| of regression"
+msgstr ""
+
+msgid "Sample label"
+msgstr ""
+
+msgid "Tube no."
+msgstr ""
+
+# QC history
+
+msgid "B0, mean cpm"
+msgstr ""
+
+msgid "Control"
+msgstr ""
+
+msgid "Different curve models in one chart:"
+msgstr ""
+
+msgid "Different units in one chart:"
+msgstr ""
+
+msgid "ED20"
+msgstr ""
+
+msgid "ED50"
+msgstr ""
+
+msgid "ED80"
+msgstr ""
+
+msgid "Four consecutive values beyond 1 SD on the same side"
+msgstr ""
+
+msgid "No SD yet: at least 2 different values are needed (baseline or fixed target)."
+msgstr ""
+
+msgid "No Westgard rule violated."
+msgstr ""
+
+msgid "One value beyond 2 SD (warning)"
+msgstr ""
+
+msgid "One value beyond 3 SD"
+msgstr ""
+
+msgid "QC failed"
+msgstr ""
+
+msgid "Runs with a value:"
+msgstr ""
+
+msgid "Several analytes in one chart: choose one analyte."
+msgstr ""
+
+msgid "Slope b"
+msgstr ""
+
+msgid "Target:"
+msgstr ""
+
+msgid "Ten consecutive values on the same side of the mean"
+msgstr ""
+
+msgid "Total, mean cpm"
+msgstr ""
+
+msgid "Two consecutive values beyond 2 SD on the same side"
+msgstr ""
+
+msgid "Two consecutive values more than 4 SD apart"
+msgstr ""
+
+msgid "Westgard rules"
+msgstr ""
+
+msgid "fixed target"
+msgstr ""
+
+msgid "runs in the baseline:"
+msgstr ""
+
+msgid "All analytes"
+msgstr ""
+
+msgid "(no analyte)"
+msgstr ""
+
+msgid "QC history: added"
+msgstr ""
+
+msgid "updated"
+msgstr ""
+
+msgid "Some files could not be added:"
+msgstr ""
+
+msgid "Enter a whole number of runs, or a mean and an SD greater than 0."
+msgstr ""
+
+# Native PDF export
+
+msgid "Page"
+msgstr ""
+
+# Charts
+
+msgid "Readout error of the standards"
+msgstr ""
+
+msgid "Standard point (dose)"
+msgstr ""
+
+msgid "Difference [%]"
+msgstr ""
+
+msgid "excluded on the chart"
+msgstr ""
+
+msgid "Excluded tube"
+msgstr ""
+
+msgid "Included tube"
+msgstr ""

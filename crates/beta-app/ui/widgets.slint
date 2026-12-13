@@ -1,0 +1,401 @@
+// Shared building blocks: severity-coloured table, calibration chart, plate overview.
+
+import { ListView, ScrollView, Palette } from "std-widgets.slint";
+
+// severity: 0 = ok, 1 = info (excluded), 2 = warning, 3 = error
+export struct Cell {
+    text: string,
+    severity: int,
+    num: bool,
+}
+
+export struct TableData {
+    title: string,
+    headers: [string],
+    widths: [int],
+    rows: [[Cell]],
+}
+
+export global Theme {
+    out property <color> error-bg: #ffc7ce;
+    out property <color> error-fg: #9c0006;
+    out property <color> warn-bg: #ffeb9c;
+    out property <color> warn-fg: #9c5700;
+    out property <color> info-fg: #808080;
+    out property <color> excluded-bg: #ececec;
+    out property <length> row-height: 22px;
+
+    public pure function bg(severity: int) -> color {
+        return severity == 3 ? error-bg : severity == 2 ? warn-bg : transparent;
+    }
+    public pure function fg(severity: int) -> color {
+        return severity == 3 ? error-fg : severity == 2 ? warn-fg : severity == 1 ? info-fg : Palette.foreground;
+    }
+}
+
+export component SevText inherits Rectangle {
+    in property <string> text;
+    in property <int> severity;
+    in property <bool> num;
+    in property <bool> bold;
+    in property <bool> wrap;
+    background: Theme.bg(severity);
+    min-height: Theme.row-height;
+    HorizontalLayout {
+        padding-left: 4px;
+        padding-right: 4px;
+        Text {
+            text: root.text;
+            color: Theme.fg(root.severity);
+            font-italic: root.severity == 1;
+            font-weight: root.bold ? 700 : 400;
+            horizontal-alignment: root.num ? right : left;
+            vertical-alignment: center;
+            wrap: root.wrap ? word-wrap : no-wrap;
+            overflow: root.wrap ? clip : elide;
+        }
+    }
+}
+
+// Read-only table with a header that scrolls horizontally with the body.
+export component GridTable inherits VerticalLayout {
+    in property <TableData> data;
+    // compact: height follows the rows (small tables); otherwise fill and scroll
+    in property <bool> compact: false;
+    in property <bool> show-title: true;
+    spacing: 2px;
+
+    if root.show-title && root.data.title != "": Text {
+        text: root.data.title;
+        font-weight: 700;
+    }
+    header := Rectangle {
+        height: root.data.headers.length > 0 ? Theme.row-height : 0px;
+        clip: true;
+        background: Palette.alternate-background;
+        HorizontalLayout {
+            x: list.content-x;
+            alignment: start;
+            for h[i] in root.data.headers: SevText {
+                width: root.data.widths[i] * 1px;
+                text: h;
+                bold: true;
+            }
+        }
+    }
+    list := ListView {
+        min-height: root.compact ? root.data.rows.length * Theme.row-height + 4px : 80px;
+        max-height: root.compact ? root.data.rows.length * Theme.row-height + 4px : 100000px;
+        vertical-stretch: root.compact ? 0 : 1;
+        for row in root.data.rows: HorizontalLayout {
+            alignment: start;
+            for c[i] in row: SevText {
+                width: root.data.widths[i] * 1px;
+                text: c.text;
+                severity: c.severity;
+                num: c.num;
+            }
+        }
+    }
+}
+
+export struct ChartPt {
+    x: float,
+    y: float,
+    // 0 used, 1 dropped, 2 excluded
+    status: int,
+    tube: int,
+    // hover readout, built in Rust (no locale involved)
+    info: string,
+}
+
+export struct Tick {
+    pos: float,
+    label: string,
+}
+
+// Geometry of one chart, built in Rust (`beta_io::chart`): positions are 0..1 of the plot.
+export struct ChartData {
+    points: [ChartPt],
+    // fitted curve: path commands in a 0..10000 box (empty: none)
+    curve: string,
+    x-ticks: [Tick],
+    y-ticks: [Tick],
+    // horizontal reference lines, e.g. 0 % deviation
+    ref-lines: [float],
+    // trendline text, e.g. "y = -1.0403x + 0.9946   R² = 0.9851"
+    equation: string,
+}
+
+// Marker of a standard tube: filled = used, red ring = dropped, grey ring = excluded.
+component Marker inherits Rectangle {
+    in property <int> status;
+    in property <bool> highlighted;
+    width: 10px;
+    height: 10px;
+    border-radius: self.width / 2;
+    background: status == 0 ? #1f5fa8 : white;
+    border-width: highlighted ? 3px : 2px;
+    border-color: status == 0 ? (highlighted ? #0d3b6e : #1f5fa8) : status == 1 ? #c62828 : #888888;
+}
+
+export component Chart inherits Rectangle {
+    in property <ChartData> data;
+    in property <string> title;
+    in property <string> x-label;
+    in property <string> y-label;
+    // Clicking a point toggles the exclusion of its tube.
+    in property <bool> clickable: true;
+    in property <bool> show-legend: true;
+    callback point-clicked(int);
+    property <int> hover: -1;
+    property <length> legend-h: show-legend ? 18px : 0px;
+    background: white;
+    border-color: #cccccc;
+    border-width: 1px;
+
+    Text {
+        x: 8px;
+        y: 4px;
+        text: root.title;
+        font-size: 12px;
+        font-weight: 700;
+        color: #222;
+    }
+    Text {
+        x: plot.x;
+        y: 20px;
+        text: root.y-label;
+        font-size: 11px;
+        color: #444;
+    }
+    plot := Rectangle {
+        x: 50px;
+        y: 36px;
+        width: root.width - 64px;
+        height: root.height - self.y - 40px - root.legend-h;
+        border-color: #999999;
+        border-width: 1px;
+        clip: true;
+        for t in root.data.x-ticks: Rectangle {
+            x: t.pos * plot.width;
+            y: 0;
+            width: 1px;
+            height: plot.height;
+            background: #e6e6e6;
+        }
+        for t in root.data.y-ticks: Rectangle {
+            x: 0;
+            y: t.pos * plot.height;
+            width: plot.width;
+            height: 1px;
+            background: #e6e6e6;
+        }
+        for y in root.data.ref-lines: Rectangle {
+            x: 0;
+            y: y * plot.height;
+            width: plot.width;
+            height: 1px;
+            background: #555555;
+        }
+        // `fit: fill` stretches the 0..10000 box to the plot without keeping the aspect.
+        if root.data.curve != "": Path {
+            x: 0;
+            y: 0;
+            width: plot.width;
+            height: plot.height;
+            viewbox-x: 0;
+            viewbox-y: 0;
+            viewbox-width: 10000;
+            viewbox-height: 10000;
+            fit: fill;
+            commands: root.data.curve;
+            stroke: #1f5fa8;
+            stroke-width: 2px;
+        }
+        if root.data.equation != "": Text {
+            x: plot.width - self.width - 6px;
+            y: 4px;
+            text: root.data.equation;
+            font-size: 11px;
+            color: #1f5fa8;
+        }
+        for p[i] in root.data.points: Marker {
+            x: p.x * plot.width - self.width / 2;
+            y: p.y * plot.height - self.height / 2;
+            status: p.status;
+            highlighted: root.hover == i;
+        }
+        for p[i] in root.data.points: TouchArea {
+            x: p.x * plot.width - 8px;
+            y: p.y * plot.height - 8px;
+            width: 16px;
+            height: 16px;
+            mouse-cursor: root.clickable ? pointer : default;
+            changed has-hover => {
+                if self.has-hover {
+                    root.hover = i;
+                } else if root.hover == i {
+                    root.hover = -1;
+                }
+            }
+            clicked => {
+                if root.clickable {
+                    root.point-clicked(p.tube);
+                }
+            }
+        }
+    }
+    for t in root.data.x-ticks: Text {
+        x: plot.x + t.pos * plot.width - 20px;
+        width: 40px;
+        y: plot.y + plot.height + 4px;
+        text: t.label;
+        horizontal-alignment: center;
+        font-size: 11px;
+        color: #444;
+    }
+    for t in root.data.y-ticks: Text {
+        x: 0;
+        width: plot.x - 4px;
+        y: plot.y + t.pos * plot.height - 7px;
+        text: t.label;
+        horizontal-alignment: right;
+        font-size: 11px;
+        color: #444;
+    }
+    Text {
+        x: plot.x;
+        width: plot.width;
+        y: plot.y + plot.height + 20px;
+        text: root.x-label;
+        horizontal-alignment: center;
+        font-size: 11px;
+        color: #444;
+    }
+    // Legend with the same markers as the plot.
+    if root.show-legend: HorizontalLayout {
+        x: plot.x;
+        y: root.height - root.legend-h - 2px;
+        height: root.legend-h;
+        spacing: 5px;
+        alignment: start;
+        VerticalLayout { alignment: center; Marker { status: 0; } }
+        Text { text: @tr("used in the fit"); font-size: 11px; color: #444; vertical-alignment: center; }
+        Rectangle { width: 8px; }
+        VerticalLayout { alignment: center; Marker { status: 1; } }
+        Text { text: @tr("dropped (cpm ≥ B0 or ≤ NSB)"); font-size: 11px; color: #444; vertical-alignment: center; }
+        Rectangle { width: 8px; }
+        VerticalLayout { alignment: center; Marker { status: 2; } }
+        Text { text: @tr("excluded"); font-size: 11px; color: #444; vertical-alignment: center; }
+    }
+    // Hover readout next to the point, kept inside the chart.
+    if root.hover >= 0 && root.hover < root.data.points.length: Rectangle {
+        property <ChartPt> p: root.data.points[root.hover];
+        property <length> px: plot.x + p.x * plot.width;
+        property <length> py: plot.y + p.y * plot.height;
+        x: min(max(px + 10px, 2px), root.width - self.width - 2px);
+        y: py + 12px + self.height > root.height ? py - self.height - 10px : py + 12px;
+        width: tip.preferred-width + 12px;
+        height: tip.preferred-height + 8px;
+        background: #fffbe6;
+        border-color: #b0a060;
+        border-width: 1px;
+        border-radius: 3px;
+        tip := VerticalLayout {
+            x: 6px;
+            y: 4px;
+            Text { text: p.info; font-size: 11px; color: #222; }
+            if root.clickable: Text {
+                text: p.status == 2 ? @tr("Click: include this tube again") : @tr("Click: exclude this tube");
+                font-size: 10px;
+                color: #666;
+            }
+        }
+    }
+}
+
+export struct Tile {
+    index: int,
+    position: string,
+    role: int,
+    severity: int,
+    excluded: bool,
+    // Grid cell inside the cassette (0-based; row A = 0, column 1 = 0).
+    row: int,
+    col: int,
+}
+
+export struct Cassette {
+    name: string,
+    // Physical grid of the cassette: 4×6 (24-well), 8×12 (96-well) or 16×24 (384-well).
+    rows: int,
+    cols: int,
+    tiles: [Tile],
+}
+
+export global RoleColors {
+    // Order follows beta_core::Role::ALL
+    out property <[color]> colors: [#b39ddb, #90a4ae, #80cbc4, #81c784, #eeeeee, #ffcc80, #cfd8dc, #ffffff, #00000000];
+    // Index of Role::Empty in Role::ALL (drawn as a faded, transparent outline).
+    out property <int> empty: 8;
+}
+
+// Cassettes drawn as their physical grids, wrapped to the available width.
+export component PlateView inherits ScrollView {
+    in property <[Cassette]> cassettes;
+    property <length> tile-w: 31px;
+    property <length> tile-h: 27px;
+    property <length> gap: 2px;
+    property <length> margin: 8px;
+    property <int> cols: root.cassettes.length > 0 ? root.cassettes[0].cols : 6;
+    property <int> rows: root.cassettes.length > 0 ? root.cassettes[0].rows : 4;
+    property <length> box-w: root.cols * (root.tile-w + root.gap) + 10px;
+    property <length> box-h: root.rows * (root.tile-h + root.gap) + 24px;
+    property <int> per-row: max(1, Math.floor((root.width - 14px) / (root.box-w + root.margin)));
+    content-width: max(root.width - 14px, root.per-row * (root.box-w + root.margin));
+    content-height: Math.ceil(root.cassettes.length / root.per-row) * (root.box-h + root.margin);
+
+    for c[i] in root.cassettes: Rectangle {
+        x: Math.mod(i, root.per-row) * (root.box-w + root.margin);
+        y: Math.floor(i / root.per-row) * (root.box-h + root.margin);
+        width: root.box-w;
+        height: root.box-h;
+        border-width: 1px;
+        border-color: #d0d0d0;
+        border-radius: 4px;
+        Text {
+            x: 6px;
+            y: 3px;
+            text: c.name;
+            font-size: 11px;
+            font-weight: 700;
+            color: #444;
+        }
+        for t in c.tiles: Rectangle {
+            x: 5px + t.col * (root.tile-w + root.gap);
+            y: 20px + t.row * (root.tile-h + root.gap);
+            width: root.tile-w;
+            height: root.tile-h;
+            border-radius: 3px;
+            background: RoleColors.colors[t.role];
+            opacity: t.excluded ? 0.35 : t.role == RoleColors.empty ? 0.45 : 1.0;
+            border-width: t.severity >= 2 ? 2px : 1px;
+            border-color: t.severity == 3 ? #c62828 : t.severity == 2 ? #e0a000 : #bbbbbb;
+            VerticalLayout {
+                Text {
+                    text: t.index;
+                    font-size: 10px;
+                    horizontal-alignment: center;
+                    color: #222;
+                }
+                Text {
+                    text: t.position;
+                    font-size: 8px;
+                    horizontal-alignment: center;
+                    color: #555;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,62 @@
+[workspace]
+resolver = "3"
+members = ["crates/beta-core", "crates/beta-io", "crates/beta-cli", "crates/beta-app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+beta-core = { path = "crates/beta-core" }
+beta-io = { path = "crates/beta-io" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+rust_xlsxwriter = "0.105"
+krilla = { version = "0.8", default-features = false, features = ["simple-text"] }
+proptest = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# The PDF writer and its font/compression crates are slow unoptimised (a report takes
+# ~9 s instead of ~0.1 s), so dev and test builds optimise just these.
+[profile.dev.package.krilla]
+opt-level = 3
+[profile.dev.package.subsetter]
+opt-level = 3
+[profile.dev.package.skrifa]
+opt-level = 3
+[profile.dev.package.read-fonts]
+opt-level = 3
+[profile.dev.package.write-fonts]
+opt-level = 3
+[profile.dev.package.font-types]
+opt-level = 3
+[profile.dev.package.rustybuzz]
+opt-level = 3
+[profile.dev.package.ttf-parser]
+opt-level = 3
+[profile.dev.package.pdf-writer]
+opt-level = 3
+[profile.dev.package.miniz_oxide]
+opt-level = 3
+[profile.dev.package.flate2]
+opt-level = 3
+[profile.dev.package.zlib-rs]
+opt-level = 3
+[profile.dev.package.adler2]
+opt-level = 3
+[profile.dev.package.crc32fast]
+opt-level = 3
+[profile.dev.package.tiny-skia-path]
+opt-level = 3
+[profile.dev.package.kurbo]
+opt-level = 3
+[profile.dev.package.simd-adler32]
+opt-level = 3

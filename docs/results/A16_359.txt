@@ -1,0 +1,130 @@
+C:\mbw\results\A16_359.txt
+RUN INFORMATION:
+================
+Counting protocol no: 16                                  Fri 27-Sep-2019  6:32
+Name: COPY_OF_H-3_KORTYZOL_5_MIN
+CPM normalization protocol no:  2
+
+
+COLUMNS:
+========
+ 	SAMPLE	POS	CCPM1	CCPM1%	
+ 	Unk_1	A01	94	15.5	
+ 	Unk_2	A02	3384	2.4	
+ 	Unk_3	A03	287	8.1	
+ 	Unk_4	A04	302	7.9	
+ 	Unk_5	A05	265	8.5	
+ 	Unk_6	A06	180	10.5	
+ 	Unk_7	B01	1061	4.1	
+ 	Unk_8	B02	1123	4.0	
+ 	Unk_9	B03	853	4.6	
+ 	Unk_10	B04	818	4.7	
+ 	Unk_11	B05	826	4.7	
+ 	Unk_12	B06	1078	4.1	
+ 	Unk_13	C01	727	5.0	
+ 	Unk_14	C02	739	5.0	
+ 	Unk_15	C03	533	5.9	
+ 	Unk_16	C04	539	5.8	
+ 	Unk_17	C05	563	5.7	
+ 	Unk_18	C06	431	6.6	
+ 	Unk_19	D01	367	7.2	
+ 	Unk_20	D02	390	6.9	
+ 	Unk_21	D03	329	7.6	
+ 	Unk_22	D04	340	7.5	
+ 	Unk_23	D05	1080	4.1	
+ 	Unk_24	D06	1025	4.2	
+ 	Unk_25	A01	379	7.0	
+ 	Unk_26	A02	277	8.3	
+ 	Unk_27	A03	262	8.5	
+ 	Unk_28	A04	341	7.4	
+ 	Unk_29	A05	266	8.5	
+ 	Unk_30	A06	297	8.0	
+ 	Unk_31	B01	228	9.2	
+ 	Unk_32	B02	276	8.3	
+ 	Unk_33	B03	286	8.1	
+ 	Unk_34	B04	248	8.8	
+ 	Unk_35	B05	265	8.5	
+ 	Unk_36	B06	261	8.5	
+ 	Unk_37	C01	462	6.3	
+ 	Unk_38	C02	420	6.7	
+ 	Unk_39	C03	382	7.0	
+ 	Unk_40	C04	379	7.1	
+ 	Unk_41	C05	528	5.9	
+ 	Unk_42	C06	558	5.7	
+ 	Unk_43	D01	589	5.6	
+ 	Unk_44	D02	605	5.5	
+ 	Unk_45	D03	633	5.4	
+ 	Unk_46	D04	552	5.8	
+ 	Unk_47	D05	907	4.5	
+ 	Unk_48	D06	875	4.6	
+ 	Unk_49	A01	961	4.3	
+ 	Unk_50	A02	780	4.8	
+ 	Unk_51	A03	601	5.5	
+ 	Unk_52	A04	1059	4.1	
+ 	Unk_53	A05	911	4.4	
+ 	Unk_54	A06	836	4.6	
+ 	Unk_55	B01	747	4.9	
+ 	Unk_56	B02	755	4.9	
+ 	Unk_57	B03	1159	4.0	
+ 	Unk_58	B04	676	5.2	
+ 	Unk_59	B05	1122	4.0	
+ 	Unk_60	B06	27	37.1	
+ 	Unk_61	C01	1822	3.2	
+ 	Unk_62	C02	1117	4.0	
+ 	Unk_63	C03	1657	3.3	
+ 	Unk_64	C04	33	34.4	
+ 	Unk_65	C05	29	37.8	
+ 	Unk_66	C06	32	34.7	
+ 	Unk_67	D01	27	40.7	
+ 	Unk_68	D02	34	33.7	
+ 	Unk_69	D03	17	60.3	
+ 	Unk_70	D04	26	41.2	
+ 	Unk_71	D05	38	30.8	
+ 	Unk_72	D06	25	42.3	
+
+PLATES:
+=======
+Plate 1
+Cassette information:
+Assay:-/Prot:16/Cass:16/Func:-/Cassette no:   1/Shelf: 3/4*6
+
+
+CCPM1
+
+ 	1	2	3	4	5	6	
+A	94	3384	287	302	265	180	
+B	1061	1123	853	818	826	1078	
+C	727	739	533	539	563	431	
+D	367	390	329	340	1080	1025	
+
+End of plate 1
+Plate 2
+Cassette information:
+Assay:-/Prot:-/Cass:-/Func:-/Cassette no:   2/Shelf: 4/4*6
+
+
+CCPM1
+
+ 	1	2	3	4	5	6	
+A	379	277	262	341	266	297	
+B	228	276	286	248	265	261	
+C	462	420	382	379	528	558	
+D	589	605	633	552	907	875	
+
+End of plate 2
+Plate 3
+Cassette information:
+Assay:-/Prot:-/Cass:-/Func:STOP/Cassette no:   3/Shelf: 5/4*6
+
+
+CCPM1
+
+ 	1	2	3	4	5	6	
+A	961	780	601	1059	911	836	
+B	747	755	1159	676	1122	27	
+C	1822	1117	1657	33	29	32	
+D	27	34	17	26	38	25	
+
+End of plate 3
+Total count rate:    42102.7 CCPM
+END

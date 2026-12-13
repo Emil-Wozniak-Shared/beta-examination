@@ -1,0 +1,32 @@
+# Default layout derived from A16_244.xlsx / A16_244.txt (H-3 cortisol, 24-well cassettes).
+name = "Kortyzol 24×16"
+method = "RIA"
+analyte = "Kortyzol"
+species = ""
+unit = "ng/ml"
+sample_replicates = 2
+# The counter reads whole 4×6 cassettes; unfilled positions at the end (e.g. 381–384 in
+# A16_244, ≈17 cpm) are detected by cpm and marked empty (docs/OPEN_QUESTIONS.md answer 2).
+detect_empty = true
+
+[[block]]
+role = "total"
+count = 2
+
+[[block]]
+role = "nsb"
+count = 3
+
+[[block]]
+role = "b0"
+count = 3
+
+[[block]]
+role = "standard"
+doses = [1.25, 2.5, 5, 10, 20, 40, 80]
+replicates = 2
+
+# Tubes 23–24 (above B0, unused by the workbook): unused (docs/OPEN_QUESTIONS.md answer 1).
+[[block]]
+role = "unused"
+count = 2

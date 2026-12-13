@@ -1,0 +1,17 @@
+C:\mbw\results\N01.txt
+RUN INFORMATION:
+================
+CPM normalization protocol no:  1                         Fri  5-Jul-2019  0:04
+Name: H-3_96-WELLS_JUNE_2008
+
+
+*** DETECTOR EFFICIENCY NORMALIZATION
+
+
+COLUMNS:
+========
+ 	SAMPLE	POS	CCPM1	CCPM1%	
+ 	Background_1	A01	0	0.0	
+ 	Background_2	E01	0	0.0	
+Total count rate:        0.0 CCPM
+END

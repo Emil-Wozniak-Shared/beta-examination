@@ -1,0 +1,54 @@
+C:\mbw\results\A16_395.txt
+RUN INFORMATION:
+================
+Counting protocol no: 16                                  Wed 30-Oct-2019  2:43
+Name: COPY_OF_H-3_KORTYZOL_5_MIN
+CPM normalization protocol no:  2
+
+
+COLUMNS:
+========
+ 	SAMPLE	POS	CCPM1	CCPM1%	
+ 	Unk_1	A01	6154	40.9	
+ 	Unk_2	A02	8125	17.7	
+ 	Unk_3	A03	11976	14.5	
+ 	Unk_4	A04	12732	14.1	
+ 	Unk_5	A05	10891	1.5	
+ 	Unk_6	A06	12331	1.5	
+ 	Unk_7	B01	12271	1.5	
+ 	Unk_8	B02	11596	1.5	
+ 	Unk_9	B03	12939	1.4	
+ 	Unk_10	B04	38	28.5	
+ 	Unk_11	B05	34	31.1	
+ 	Unk_12	B06	36	29.8	
+ 	Unk_13	C01	243	210.3	
+ 	Unk_14	C02	0	0.0	
+ 	Unk_15	C03	0	0.0	
+ 	Unk_16	C04	0	0.0	
+ 	Unk_17	C05	38	30.5	
+ 	Unk_18	C06	30	37.4	
+ 	Unk_19	D01	34	33.4	
+ 	Unk_20	D02	35	32.8	
+ 	Unk_21	D03	29	37.8	
+ 	Unk_22	D04	29	38.3	
+ 	Unk_23	D05	34	33.4	
+ 	Unk_24	D06	28	39.2	
+
+PLATES:
+=======
+Plate 1
+Cassette information:
+Assay:-/Prot:16/Cass:16/Func:-/Cassette no:   1/Shelf: 1/4*6
+
+
+CCPM1
+
+ 	1	2	3	4	5	6	
+A	6154	8125	11976	12732	10891	12331	
+B	12271	11596	12939	38	34	36	
+C	243	0	0	0	38	30	
+D	34	35	29	29	34	28	
+
+End of plate 1
+Total count rate:    99622.9 CCPM
+END

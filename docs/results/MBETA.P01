@@ -1,0 +1,22 @@
+c:\mbw\results\MBETA.P01
+COLUMNS:
+========
+ 	SAMPLE	POS	CCPM1	CCPM1%	
+ 	Unk_1	G09	9	89.4	
+AVERAGE	Unk_1	*	9	89.4	
+ 	Unk_2	G10	97090	0.9	
+AVERAGE	Unk_2	*	97090	0.9	
+ 	Unk_3	G11	98966	0.9	
+AVERAGE	Unk_3	*	98966	0.9	
+ 	Unk_4	G12	80949	1.0	
+AVERAGE	Unk_4	*	80949	1.0	
+ 	Unk_5	H09	6	115.5	
+AVERAGE	Unk_5	*	6	115.5	
+ 	Unk_6	H10	15	70.7	
+AVERAGE	Unk_6	*	15	70.7	
+ 	Unk_7	H11	178	20.6	
+AVERAGE	Unk_7	*	178	20.6	
+ 	Unk_8	H12	76249	1.0	
+AVERAGE	Unk_8	*	76249	1.0	
+Total count rate:   353461.9 CCPM
+END

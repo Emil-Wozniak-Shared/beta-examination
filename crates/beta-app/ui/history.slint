@@ -1,0 +1,239 @@
+// QC history: Levey–Jennings chart of one metric across runs, with Westgard rules.
+
+import { Button, LineEdit, ComboBox, ScrollView } from "std-widgets.slint";
+import { Cell, TableData, Theme, SevText, GridTable, Tick } from "widgets.slint";
+
+export struct LjPt {
+    x: float,
+    y: float,
+    // 0 = ok, 2 = warning (1-2s), 3 = rejected
+    severity: int,
+    label: string,
+}
+
+export struct LjLine {
+    pos: float,
+    // distance from the mean in SD (0 = mean)
+    k: int,
+    label: string,
+}
+
+export component LjChart inherits Rectangle {
+    in property <[LjPt]> points;
+    // Line joining the runs: path commands in a 0..10000 box, built in Rust.
+    in property <string> line;
+    in property <[LjLine]> levels;
+    in property <[Tick]> y-ticks;
+    in property <string> y-label;
+    background: white;
+    border-color: #cccccc;
+    border-width: 1px;
+
+    Text {
+        x: plot.x;
+        y: 2px;
+        text: root.y-label;
+        font-size: 11px;
+        color: #444;
+    }
+    plot := Rectangle {
+        x: 56px;
+        y: 18px;
+        width: root.width - 150px;
+        height: root.height - 76px;
+        border-color: #999999;
+        border-width: 1px;
+        clip: true;
+        for l in root.levels: Rectangle {
+            x: 0;
+            y: l.pos * plot.height;
+            width: plot.width;
+            height: abs(l.k) == 3 || l.k == 0 ? 2px : 1px;
+            background: l.k == 0 ? #2e7d32 : abs(l.k) == 1 ? #bdbdbd : abs(l.k) == 2 ? #ef8f00 : #c62828;
+        }
+        if root.line != "": Path {
+            x: 0;
+            y: 0;
+            width: plot.width;
+            height: plot.height;
+            viewbox-x: 0;
+            viewbox-y: 0;
+            viewbox-width: 10000;
+            viewbox-height: 10000;
+            fit: fill;
+            commands: root.line;
+            stroke: #1f5fa8;
+            stroke-width: 1px;
+        }
+        for p in root.points: Rectangle {
+            x: p.x * plot.width - 5px;
+            y: p.y * plot.height - 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 5px;
+            background: p.severity == 3 ? #c62828 : p.severity == 2 ? #ef8f00 : #1f5fa8;
+        }
+    }
+    for t in root.y-ticks: Text {
+        x: 0;
+        width: plot.x - 4px;
+        y: plot.y + t.pos * plot.height - 7px;
+        text: t.label;
+        font-size: 11px;
+        horizontal-alignment: right;
+    }
+    for l in root.levels: Text {
+        x: plot.x + plot.width + 4px;
+        y: plot.y + l.pos * plot.height - 7px;
+        text: l.label;
+        font-size: 11px;
+        color: l.k == 0 ? #2e7d32 : abs(l.k) == 1 ? #757575 : abs(l.k) == 2 ? #b26a00 : #c62828;
+    }
+    // Run ids under the axis; Rust leaves labels empty when they would overlap.
+    for p in root.points: Text {
+        x: plot.x + p.x * plot.width - 40px;
+        width: 80px;
+        y: plot.y + plot.height + 4px;
+        text: p.label;
+        font-size: 10px;
+        horizontal-alignment: center;
+        color: #444;
+    }
+}
+
+// State and callbacks of the QC history view, set from Rust (`QcHistory` global).
+export global QcHistory {
+    in property <bool> has-assay;
+    in property <[string]> analyte-names;
+    in-out property <int> analyte-index;
+    in property <[string]> metric-names;
+    in-out property <int> metric-index;
+    in property <[string]> run-names;
+    in-out property <int> run-index;
+    in-out property <int> target-mode;
+    in-out property <string> baseline-n;
+    in-out property <string> target-mean;
+    in-out property <string> target-sd;
+    in property <[Cell]> notes;
+    in property <TableData> table;
+    in property <[LjPt]> points;
+    in property <string> line;
+    in property <[LjLine]> levels;
+    in property <[Tick]> y-ticks;
+    in property <string> y-label;
+    in property <bool> empty: true;
+
+    callback add-current();
+    callback add-files();
+    callback remove-run(int);
+    callback selection-changed();
+    callback apply-target();
+    callback export-csv();
+    callback export-html();
+    callback export-pdf();
+}
+
+export component HistoryView inherits VerticalLayout {
+    spacing: 6px;
+
+    HorizontalLayout {
+        spacing: 6px;
+        alignment: start;
+        Button { text: @tr("Add current run"); enabled: QcHistory.has-assay; clicked => { QcHistory.add-current(); } }
+        Button { text: @tr("Add files…"); clicked => { QcHistory.add-files(); } }
+        ComboBox {
+            min-width: 140px;
+            model: QcHistory.run-names;
+            current-index <=> QcHistory.run-index;
+            enabled: QcHistory.run-names.length > 0;
+        }
+        Button {
+            text: @tr("Remove run");
+            enabled: QcHistory.run-names.length > 0;
+            clicked => { QcHistory.remove-run(QcHistory.run-index); }
+        }
+        Rectangle { width: 12px; }
+        Button { text: @tr("Export CSV"); enabled: !QcHistory.empty; clicked => { QcHistory.export-csv(); } }
+        Button { text: @tr("Save report (HTML)"); enabled: !QcHistory.empty; clicked => { QcHistory.export-html(); } }
+        Button { text: @tr("Save report (PDF)"); enabled: !QcHistory.empty; clicked => { QcHistory.export-pdf(); } }
+    }
+
+    HorizontalLayout {
+        spacing: 6px;
+        alignment: start;
+        Text { text: @tr("Analyte"); vertical-alignment: center; }
+        ComboBox {
+            min-width: 140px;
+            model: QcHistory.analyte-names;
+            current-index <=> QcHistory.analyte-index;
+            selected => { QcHistory.selection-changed(); }
+        }
+        Text { text: @tr("Metric"); vertical-alignment: center; }
+        ComboBox {
+            min-width: 170px;
+            model: QcHistory.metric-names;
+            current-index <=> QcHistory.metric-index;
+            selected => { QcHistory.selection-changed(); }
+        }
+        Rectangle { width: 12px; }
+        Text { text: @tr("Target"); vertical-alignment: center; }
+        ComboBox {
+            min-width: 190px;
+            model: [@tr("Baseline: first runs"), @tr("Fixed mean and SD")];
+            current-index <=> QcHistory.target-mode;
+        }
+        if QcHistory.target-mode == 0: LineEdit {
+            width: 100px;
+            text <=> QcHistory.baseline-n;
+            placeholder-text: @tr("all");
+            accepted => { QcHistory.apply-target(); }
+        }
+        if QcHistory.target-mode == 1: Text { text: "x̄"; vertical-alignment: center; }
+        if QcHistory.target-mode == 1: LineEdit {
+            width: 80px;
+            text <=> QcHistory.target-mean;
+            accepted => { QcHistory.apply-target(); }
+        }
+        if QcHistory.target-mode == 1: Text { text: "SD"; vertical-alignment: center; }
+        if QcHistory.target-mode == 1: LineEdit {
+            width: 80px;
+            text <=> QcHistory.target-sd;
+            accepted => { QcHistory.apply-target(); }
+        }
+        Button { text: @tr("Apply"); clicked => { QcHistory.apply-target(); } }
+    }
+
+    if QcHistory.empty: Text {
+        text: @tr("No runs in the QC history yet. Add the open run or evaluate counter files with “Add files…”.");
+        color: Theme.info-fg;
+        wrap: word-wrap;
+    }
+
+    if !QcHistory.empty: HorizontalLayout {
+        spacing: 8px;
+        LjChart {
+            min-width: 420px;
+            min-height: 220px;
+            preferred-height: 320px;
+            points: QcHistory.points;
+            line: QcHistory.line;
+            levels: QcHistory.levels;
+            y-ticks: QcHistory.y-ticks;
+            y-label: QcHistory.y-label;
+        }
+        ScrollView {
+            width: 300px;
+            VerticalLayout {
+                padding-right: 10px;
+                alignment: start;
+                spacing: 4px;
+                for n in QcHistory.notes: SevText {
+                    text: n.text;
+                    severity: n.severity;
+                    wrap: true;
+                }
+            }
+        }
+    }
+    if !QcHistory.empty: GridTable { data: QcHistory.table; vertical-stretch: 1; }
+}

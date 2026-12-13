@@ -1,0 +1,73 @@
+C:\mbw\results\A16_342.txt
+RUN INFORMATION:
+================
+Counting protocol no: 16                                  Fri 31-May-2019  3:28
+Name: COPY_OF_H-3_KORTYZOL_5_MIN
+CPM normalization protocol no:  2
+
+
+*** DETECTORS NOT NORMALIZED
+
+
+COLUMNS:
+========
+ 	SAMPLE	POS	CCPM1	CCPM1%	
+ 	Unk_1	A01	2263	1.9	
+ 	Unk_2	A02	2299	1.9	
+ 	Unk_3	A03	56	12.0	
+ 	Unk_4	A04	58	11.8	
+ 	Unk_5	A05	60	11.6	
+ 	Unk_6	A06	529	3.9	
+ 	Unk_7	B01	569	3.7	
+ 	Unk_8	B02	572	3.7	
+ 	Unk_9	B03	550	3.8	
+ 	Unk_10	B04	532	3.9	
+ 	Unk_11	B05	511	4.0	
+ 	Unk_12	B06	476	4.1	
+ 	Unk_13	C01	471	4.1	
+ 	Unk_14	C02	481	4.1	
+ 	Unk_15	C03	467	4.1	
+ 	Unk_16	C04	530	3.9	
+ 	Unk_17	C05	358	4.7	
+ 	Unk_18	C06	353	4.8	
+ 	Unk_19	D01	249	5.7	
+ 	Unk_20	D02	297	5.2	
+ 	Unk_21	D03	192	6.5	
+ 	Unk_22	D04	183	6.6	
+ 	Unk_23	D05	23	18.5	
+ 	Unk_24	D06	17	21.7	
+ 	Unk_25	A01	148	10.3	
+ 	Unk_37	C01	474	5.7	
+
+PLATES:
+=======
+Plate 1
+Cassette information:
+Assay:-/Prot:16/Cass:16/Func:-/Cassette no:   1/Shelf: 1/4*6
+
+
+CCPM1
+
+ 	1	2	3	4	5	6	
+A	2263	2299	56	58	60	529	
+B	569	572	550	532	511	476	
+C	471	481	467	530	358	353	
+D	249	297	192	183	23	17	
+
+End of plate 1
+Plate 2
+Cassette information:
+Assay:-/Prot:-/Cass:-/Func:-/Cassette no:   2/Shelf: 2/4*6
+
+
+CCPM1
+
+ 	1	2	3	4	5	6	
+A	148	-	-	-	-	-	
+B	-	-	-	-	-	-	
+C	474	-	-	-	-	-	
+D	-	-	-	-	-	-	
+
+End of plate 2
+Total count rate:    12717.4 CCPM
+END

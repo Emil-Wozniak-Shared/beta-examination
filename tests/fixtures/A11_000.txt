@@ -1,0 +1,61 @@
+c:\mbw\results\A11_000.txt
+RUN INFORMATION:
+================
+Counting protocol no: 11                                  Fri  5-Jul-2019  0:17
+Name: COPY_OF_H-3_96-WELLS_KORTYZOL_
+CPM normalization protocol no:  1
+
+
+*** DETECTORS NOT NORMALIZED
+
+
+COLUMNS:
+========
+ 	SAMPLE	POS	CCPM1	CCPM1%	
+ 	Unk_1	G09	9	89.4	
+AVERAGE	Unk_1	*	9	89.4	
+STDDEV	Unk_1	*	0	0.0	
+ 	Unk_2	G10	97090	0.9	
+AVERAGE	Unk_2	*	97090	0.9	
+STDDEV	Unk_2	*	0	0.0	
+ 	Unk_3	G11	98966	0.9	
+AVERAGE	Unk_3	*	98966	0.9	
+STDDEV	Unk_3	*	0	0.0	
+ 	Unk_4	G12	80949	1.0	
+AVERAGE	Unk_4	*	80949	1.0	
+STDDEV	Unk_4	*	0	0.0	
+ 	Unk_5	H09	6	115.5	
+AVERAGE	Unk_5	*	6	115.5	
+STDDEV	Unk_5	*	0	0.0	
+ 	Unk_6	H10	15	70.7	
+AVERAGE	Unk_6	*	15	70.7	
+STDDEV	Unk_6	*	0	0.0	
+ 	Unk_7	H11	178	20.6	
+AVERAGE	Unk_7	*	178	20.6	
+STDDEV	Unk_7	*	0	0.0	
+ 	Unk_8	H12	76249	1.0	
+AVERAGE	Unk_8	*	76249	1.0	
+STDDEV	Unk_8	*	0	0.0	
+
+PLATES:
+=======
+Plate 1
+Cassette information:
+Assay:-/Prot:11/Cass:-/Func:-/Cassette no:   1/Shelf: 1/8*12
+
+
+CCPM1
+
+ 	1	2	3	4	5	6	7	8	9	10	11	12	
+A	 	 	 	 	 	 	 	 	 	 	 	 	
+B	 	 	 	 	 	 	 	 	 	 	 	 	
+C	 	 	 	 	 	 	 	 	 	 	 	 	
+D	 	 	 	 	 	 	 	 	 	 	 	 	
+E	 	 	 	 	 	 	 	 	 	 	 	 	
+F	 	 	 	 	 	 	 	 	 	 	 	 	
+G	 	 	 	 	 	 	 	 	9	97090	98966	80949	
+H	 	 	 	 	 	 	 	 	6	15	178	76249	
+
+End of plate 1
+Total count rate:   353461.9 CCPM
+END

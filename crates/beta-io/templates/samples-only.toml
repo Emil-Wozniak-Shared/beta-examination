@@ -1,0 +1,6 @@
+# Every tube is a sample (duplicates). Assign roles manually in the Tubes view.
+name = "Samples only / Tylko próby"
+unit = "ng/ml"
+sample_replicates = 2
+trailing_blanks = 0
+detect_empty = true

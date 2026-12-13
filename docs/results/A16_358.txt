@@ -1,0 +1,92 @@
+C:\mbw\results\A16_358.txt
+RUN INFORMATION:
+================
+Counting protocol no: 16                                  Fri 27-Sep-2019  4:31
+Name: COPY_OF_H-3_KORTYZOL_5_MIN
+CPM normalization protocol no:  2
+
+
+COLUMNS:
+========
+ 	SAMPLE	POS	CCPM1	CCPM1%	
+ 	Unk_1	A01	4813	2.1	
+ 	Unk_2	A02	4997	2.0	
+ 	Unk_3	A03	192	10.2	
+ 	Unk_4	A04	171	10.8	
+ 	Unk_5	A05	164	11.1	
+ 	Unk_6	A06	1173	3.9	
+ 	Unk_7	B01	1157	4.0	
+ 	Unk_8	B02	1209	3.9	
+ 	Unk_9	B03	296	8.0	
+ 	Unk_10	B04	267	8.4	
+ 	Unk_11	B05	248	8.8	
+ 	Unk_12	B06	250	8.7	
+ 	Unk_13	C01	240	9.1	
+ 	Unk_14	C02	232	9.3	
+ 	Unk_15	C03	205	10.0	
+ 	Unk_16	C04	193	10.3	
+ 	Unk_17	C05	188	10.5	
+ 	Unk_18	C06	201	10.1	
+ 	Unk_19	D01	201	10.1	
+ 	Unk_20	D02	182	10.7	
+ 	Unk_21	D03	184	10.6	
+ 	Unk_22	D04	174	11.0	
+ 	Unk_23	D05	26	41.7	
+ 	Unk_24	D06	24	44.7	
+ 	Unk_25	A01	5178	2.0	
+ 	Unk_26	A02	4440	2.1	
+ 	Unk_27	A03	159	11.3	
+ 	Unk_28	A04	180	10.5	
+ 	Unk_29	A05	173	10.8	
+ 	Unk_30	A06	1215	3.9	
+ 	Unk_31	B01	1327	3.7	
+ 	Unk_32	B02	1350	3.7	
+ 	Unk_33	B03	264	8.5	
+ 	Unk_34	B04	280	8.2	
+ 	Unk_35	B05	220	9.4	
+ 	Unk_36	B06	255	8.7	
+ 	Unk_37	C01	215	9.7	
+ 	Unk_38	C02	241	9.1	
+ 	Unk_39	C03	220	9.6	
+ 	Unk_40	C04	215	9.7	
+ 	Unk_41	C05	173	11.0	
+ 	Unk_42	C06	193	10.3	
+ 	Unk_43	D01	174	11.0	
+ 	Unk_44	D02	197	10.2	
+ 	Unk_45	D03	186	10.6	
+ 	Unk_46	D04	199	10.1	
+ 	Unk_47	D05	35	32.8	
+ 	Unk_48	D06	23	46.0	
+
+PLATES:
+=======
+Plate 1
+Cassette information:
+Assay:-/Prot:16/Cass:16/Func:-/Cassette no:   1/Shelf: 1/4*6
+
+
+CCPM1
+
+ 	1	2	3	4	5	6	
+A	4813	4997	192	171	164	1173	
+B	1157	1209	296	267	248	250	
+C	240	232	205	193	188	201	
+D	201	182	184	174	26	24	
+
+End of plate 1
+Plate 2
+Cassette information:
+Assay:-/Prot:-/Cass:-/Func:-/Cassette no:   2/Shelf: 2/4*6
+
+
+CCPM1
+
+ 	1	2	3	4	5	6	
+A	5178	4440	159	180	173	1215	
+B	1327	1350	264	280	220	255	
+C	215	241	220	215	173	193	
+D	174	197	186	199	35	23	
+
+End of plate 2
+Total count rate:    34096.7 CCPM
+END

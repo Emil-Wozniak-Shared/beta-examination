@@ -1,0 +1,759 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pl\n"
+"X-Language-Name: Polski\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Apply"
+msgstr "Zastosuj"
+
+msgid "Apply and save as default"
+msgstr "Zastosuj i zapisz jako domyślne"
+
+msgid "Apply layout (resets roles and doses)"
+msgstr "Zastosuj układ (resetuje role i dawki)"
+
+msgid "Assign roles, standard doses and exclusions. Results update immediately. Exclusions need a reason and are saved with the project."
+msgstr "Przypisz role, dawki wzorców i wykluczenia. Wyniki przeliczają się natychmiast. Wykluczenie wymaga podania powodu i jest zapisywane w projekcie."
+
+msgid "Beta Examination — free software for evaluating MicroBeta RIA runs. Built with Slint (slint.dev)."
+msgstr "Beta Examination — darmowy program do opracowania oznaczeń RIA z licznika MicroBeta. Zbudowany w Slint (slint.dev)."
+
+msgid "Ctrl+O open · Ctrl+S save · Ctrl+E export XLSX · Ctrl+P print report"
+msgstr "Ctrl+O otwórz · Ctrl+S zapisz · Ctrl+E eksport XLSX · Ctrl+P drukuj raport"
+
+msgid "Curve"
+msgstr "Krzywa"
+
+msgid "Description"
+msgstr "Opis próby"
+
+msgid "Diff % from mean (above threshold)"
+msgstr "Diff % od średniej (powyżej progu)"
+
+msgid "Dil."
+msgstr "Rozc."
+
+msgid "Dixon Q test, 95 % (3–10 tubes)"
+msgstr "Test Q Dixona, 95 % (3–10 probówek)"
+
+msgid "Dose"
+msgstr "Dawka"
+
+msgid "Excl."
+msgstr "Wykl."
+
+msgid "Exclude suggested outliers"
+msgstr "Wyklucz sugerowane odstające"
+
+msgid "Export CSV"
+msgstr "Eksport CSV"
+
+msgid "Export XLSX"
+msgstr "Eksport XLSX"
+
+msgid "From run:"
+msgstr "Z pomiaru:"
+
+msgid "Issues"
+msgstr "Problemy"
+
+msgid "Label"
+msgstr "Oznaczenie"
+
+msgid "Language / Język"
+msgstr "Język / Language"
+
+msgid "Molar mass [g/mol]"
+msgstr "Masa molowa [g/mol]"
+
+msgid "No issues"
+msgstr "Brak problemów"
+
+msgid "Off"
+msgstr "Wyłączone"
+
+msgid "Open a MicroBeta result file (.txt) or a saved project to start."
+msgstr "Otwórz plik wyników z licznika MicroBeta (.txt) lub zapisany projekt."
+
+msgid "Open project…"
+msgstr "Otwórz projekt…"
+
+msgid "Open run…"
+msgstr "Otwórz pomiar…"
+
+msgid "Outlier suggestions"
+msgstr "Sugestie wartości odstających"
+
+msgid "Own standards"
+msgstr "Własne wzorce"
+
+msgid "Own standards of this run"
+msgstr "Własne wzorce tego pomiaru"
+
+msgid "Pair"
+msgstr "Para"
+
+msgid "Per tube"
+msgstr "Probówki"
+
+
+msgid "Cassettes (colour = role, red/amber frame = error/warning, faded = excluded, ∅ = empty position)"
+msgstr "Kasety (kolor = rola, ramka czerwona/żółta = błąd/ostrzeżenie, wyblakłe = wykluczone, ∅ = pusta pozycja)"
+
+msgid "Pos."
+msgstr "Poz."
+
+msgid "Print report…"
+msgstr "Drukuj raport…"
+
+msgid "QC thresholds (apply to this run; “Save as default” for new runs)"
+msgstr "Progi kontroli jakości (dla tego pomiaru; „zapisz jako domyślne” dla nowych)"
+
+msgid "Readout"
+msgstr "Odczyt"
+
+msgid "Reason"
+msgstr "Powód"
+
+msgid "Remarks"
+msgstr "Uwagi"
+
+msgid "Report"
+msgstr "Raport"
+
+msgid "Report a sample from its valid tubes when some replicates fail"
+msgstr "Podawaj wynik próby z poprawnych probówek, gdy część powtórzeń jest błędna"
+
+msgid "Result"
+msgstr "Wynik"
+
+msgid "Results"
+msgstr "Wyniki"
+
+msgid "Role"
+msgstr "Rola"
+
+msgid "Run"
+msgstr "Pomiar"
+
+msgid "Run issues"
+msgstr "Problemy pomiaru"
+
+msgid "Sample replicates"
+msgstr "Powtórzenia prób"
+
+msgid "Samples"
+msgstr "Próby"
+
+msgid "Save"
+msgstr "Zapisz"
+
+msgid "Save as…"
+msgstr "Zapisz jako…"
+
+msgid "Save report (HTML)"
+msgstr "Zapisz raport (HTML)"
+
+msgid "Set dilution for pairs"
+msgstr "Ustaw rozcieńczenie dla par"
+
+msgid "Settings"
+msgstr "Ustawienia"
+
+msgid "Standard curve"
+msgstr "Krzywa wzorcowa"
+
+msgid "Standards"
+msgstr "Wzorce"
+
+msgid "“Print report…” opens the report in your web browser; “Save report (PDF)” writes a PDF file directly."
+msgstr "„Drukuj raport…” otwiera raport w przeglądarce; „Zapisz raport (PDF)” od razu zapisuje plik PDF."
+
+msgid "Tube"
+msgstr "Nr prob."
+
+msgid "Tubes"
+msgstr "Probówki"
+
+msgid "Units"
+msgstr "Jednostki"
+
+msgid "Use curve from another run…"
+msgstr "Użyj krzywej z innego pomiaru…"
+
+msgid "dose (log scale)"
+msgstr "dawka (skala log.)"
+
+msgid "for mol units"
+msgstr "dla jednostek mol"
+
+msgid "reason"
+msgstr "powód"
+
+msgid "Plate layout (profile)"
+msgstr "Układ płytki (profil)"
+
+msgid "Custom block order: edit this layout as a TOML file."
+msgstr "Niestandardowa kolejność bloków: ten układ edytuje się jako plik TOML."
+
+msgid "Standard doses"
+msgstr "Dawki wzorców"
+
+msgid "Standard replicates"
+msgstr "Powtórzenia wzorców"
+
+msgid "Unused after standards"
+msgstr "Nieużywane po wzorcach"
+
+msgid "Profile name"
+msgstr "Nazwa profilu"
+
+msgid "Save as profile"
+msgstr "Zapisz jako profil"
+
+msgid "Standard curve model"
+msgstr "Model krzywej wzorcowej"
+
+msgid "Log-logit, least squares (as in the workbook)"
+msgstr "Log-logit, najmniejsze kwadraty (jak w arkuszu)"
+
+msgid "Log-logit, weighted (Poisson counting error)"
+msgstr "Log-logit, ważony (błąd zliczeń Poissona)"
+
+msgid "4-PL (four-parameter logistic)"
+msgstr "4-PL (logistyczny 4-parametrowy)"
+
+msgid "4-PL, weighted 1/cpm²"
+msgstr "4-PL, ważony 1/cpm²"
+
+msgid "Results will differ from the workbook (typically by 3–9 % for 4-PL); the report names the model. See docs/FIT_STUDY.md."
+msgstr "Wyniki będą się różnić od arkusza (dla 4-PL zwykle o 3–9 %); raport podaje użyty model. Zob. docs/FIT_STUDY.md."
+
+# QC history (ui/history.slint)
+
+msgid "QC history"
+msgstr "Historia QC"
+
+msgid "← Back"
+msgstr "← Wstecz"
+
+msgid "Add current run"
+msgstr "Dodaj bieżący pomiar"
+
+msgid "Add files…"
+msgstr "Dodaj pliki…"
+
+msgid "Remove run"
+msgstr "Usuń pomiar"
+
+msgid "Metric"
+msgstr "Parametr"
+
+msgid "Target"
+msgstr "Cel"
+
+msgid "Baseline: first runs"
+msgstr "Okres bazowy: pierwsze pomiary"
+
+msgid "Fixed mean and SD"
+msgstr "Stała średnia i SD"
+
+msgid "all"
+msgstr "wszystkie"
+
+msgid "No runs in the QC history yet. Add the open run or evaluate counter files with “Add files…”."
+msgstr "Historia QC jest pusta. Dodaj otwarty pomiar albo przelicz pliki z licznika przyciskiem „Dodaj pliki…”."
+
+# Native PDF export
+
+msgid "Save report (PDF)"
+msgstr "Zapisz raport (PDF)"
+
+# Charts (widgets.slint)
+
+msgid "used in the fit"
+msgstr "użyte w dopasowaniu"
+
+msgid "dropped (cpm ≥ B0 or ≤ NSB)"
+msgstr "pominięte (cpm ≥ B0 lub ≤ NSB)"
+
+msgid "excluded"
+msgstr "wykluczone"
+
+msgid "Click: exclude this tube"
+msgstr "Kliknij: wyklucz tę probówkę"
+
+msgid "Click: include this tube again"
+msgstr "Kliknij: przywróć tę probówkę"
+
+# --- Texts generated in Rust (beta-core, beta-io, beta-app/src) ---
+
+msgid "4-PL"
+msgstr "4-PL"
+
+msgid "4-PL weighted"
+msgstr "4-PL ważony"
+
+msgid "All thresholds must be numbers."
+msgstr "Wszystkie progi muszą być liczbami."
+
+msgid "Analyte"
+msgstr "Oznaczenie"
+
+msgid "Assay date"
+msgstr "Data oznaczenia"
+
+msgid "Assay report"
+msgstr "Raport oznaczenia"
+
+msgid "B0 − NSB ≤ 0"
+msgstr "B0 − NSB ≤ 0"
+
+msgid "B0/T % (net)"
+msgstr "B0/T % (netto)"
+
+msgid "Blank tubes differ from NSB"
+msgstr "Ślepe próby różnią się od NSB"
+
+msgid "Calculation"
+msgstr "Obliczenia"
+
+msgid "Calibration curve"
+msgstr "Krzywa wzorcowa"
+
+msgid "Calibration from another run"
+msgstr "Krzywa z innego pomiaru"
+
+msgid "Characteristic points"
+msgstr "Punkty charakterystyczne"
+
+msgid "Check"
+msgstr "Kryterium"
+
+msgid "Choose a layout."
+msgstr "Wybierz układ."
+
+msgid "Corrected"
+msgstr "Po rozc."
+
+msgid "Counted"
+msgstr "Data pomiaru"
+
+msgid "Curve model differs from the workbook"
+msgstr "Model krzywej inny niż w arkuszu"
+
+msgid "Dilution"
+msgstr "Rozc."
+
+msgid "Empty cassette position: cpm below"
+msgstr "Pusta pozycja kasety: cpm poniżej"
+
+msgid "Enter a profile name."
+msgstr "Podaj nazwę profilu."
+
+msgid "Error"
+msgstr "Błąd"
+
+msgid "Excluded"
+msgstr "Wykluczona"
+
+msgid "File"
+msgstr "Plik"
+
+msgid "Flags"
+msgstr "Uwagi automatyczne"
+
+msgid "Generated by"
+msgstr "Wygenerowano przez"
+
+msgid "Group"
+msgstr "Grupa"
+
+msgid "Group has no valid tubes"
+msgstr "Grupa bez poprawnych probówek"
+
+msgid "High CV%"
+msgstr "Wysokie c.v.%"
+
+msgid "Invalid dilution"
+msgstr "Błędne rozcieńczenie"
+
+msgid "Invalid molar mass"
+msgstr "Nieprawidłowa masa molowa"
+
+msgid "Invalid standard dose"
+msgstr "Błędna dawka wzorca"
+
+msgid "Invalid unit conversion"
+msgstr "Błędna konwersja jednostek"
+
+msgid "Layout"
+msgstr "Układ"
+
+msgid "Limit"
+msgstr "Limit"
+
+msgid "Max B0/T % (net)"
+msgstr "Maks. B0/T % (netto)"
+
+msgid "Max NSB/T %"
+msgstr "Maks. NSB/T %"
+
+msgid "Max blank vs NSB difference %"
+msgstr "Maks. różnica ślepych prób od NSB %"
+
+msgid "Max c.v. % of replicates (T, NSB, B0, samples)"
+msgstr "Maks. c.v. % powtórzeń (T, NSB, B0, próby)"
+
+msgid "Max readout error %"
+msgstr "Maks. błąd odczytu %"
+
+msgid "Max |Diff %| of a replicate from its mean"
+msgstr "Maks. |Diff %| powtórzenia od średniej"
+
+msgid "Mean"
+msgstr "Średnia"
+
+msgid "Mean c.v. %"
+msgstr "Średnie c.v. %"
+
+msgid "Mean cpm"
+msgstr "Średnia cpm"
+
+msgid "Mean recovery"
+msgstr "Średni odzysk"
+
+msgid "Method"
+msgstr "Metoda"
+
+msgid "Min B0/T % (net)"
+msgstr "Min. B0/T % (netto)"
+
+msgid "Minimum |r| of regression"
+msgstr "Minimalne |r| regresji"
+
+msgid "Missing cpm"
+msgstr "Brak cpm"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Molar mass"
+msgstr "Masa molowa"
+
+msgid "NSB/T %"
+msgstr "NSB/T %"
+
+msgid "No configuration folder."
+msgstr "Brak folderu konfiguracji."
+
+msgid "No standard curve"
+msgstr "Brak krzywej wzorcowej"
+
+msgid "Not computable"
+msgstr "Nie można obliczyć"
+
+msgid "Opened report"
+msgstr "Otwarto raport"
+
+msgid "Outside standard range (extrapolated)"
+msgstr "Poza zakresem wzorców (ekstrapolacja)"
+
+msgid "Point"
+msgstr "Punkt"
+
+msgid "Position"
+msgstr "Pozycja"
+
+msgid "Possibly an empty position (no tube; set role ∅)"
+msgstr "Prawdopodobnie pusta pozycja (brak probówki; ustaw rolę ∅)"
+
+msgid "Print / Save as PDF"
+msgstr "Drukuj / Zapisz jako PDF"
+
+msgid "Printout"
+msgstr "Wydruk"
+
+msgid "Profile saved:"
+msgstr "Zapisano profil:"
+
+msgid "Protocol"
+msgstr "Protokół"
+
+msgid "QC"
+msgstr "Kontrola jakości"
+
+msgid "QC criterion failed"
+msgstr "Kryterium QC niespełnione"
+
+msgid "Readout error %"
+msgstr "Błąd odczytu %"
+
+msgid "Ready. Open a counter file (Ctrl+O)."
+msgstr "Gotowe. Otwórz plik z licznika (Ctrl+O)."
+
+msgid "Reference curve"
+msgstr "Krzywa z pomiaru"
+
+msgid "Regression parameters"
+msgstr "Parametry regresji"
+
+msgid "Replicate outlier"
+msgstr "Odstające powtórzenie"
+
+msgid "Result from incomplete replicate group"
+msgstr "Wynik z niepełnej grupy powtórzeń"
+
+msgid "Result unit"
+msgstr "Jednostka wyników"
+
+msgid "SD c.v. %"
+msgstr "SD c.v. %"
+
+msgid "SD recovery"
+msgstr "SD odzysku"
+
+msgid "Saved"
+msgstr "Zapisano"
+
+msgid "Species"
+msgstr "Gatunek"
+
+msgid "Standard doses must be numbers > 0 separated by semicolons:"
+msgstr "Dawki wzorców muszą być liczbami > 0, rozdzielonymi średnikiem:"
+
+msgid "Standard dropped from fit"
+msgstr "Wzorzec pominięty w regresji"
+
+msgid "Standards back-fit"
+msgstr "Odczyt wzorców"
+
+msgid "Standards unit"
+msgstr "Jednostka wzorców"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Summary"
+msgstr "Podsumowanie"
+
+msgid "The current project has unsaved changes. Discard them?"
+msgstr "Bieżący projekt ma niezapisane zmiany. Odrzucić je?"
+
+msgid "This is the name of a built-in layout. Enter a different profile name."
+msgstr "To nazwa wbudowanego układu. Podaj inną nazwę profilu."
+
+msgid "Total"
+msgstr "Totale"
+
+msgid "Unit"
+msgstr "Jednostka"
+
+msgid "Unsaved changes"
+msgstr "Niezapisane zmiany"
+
+msgid "Value"
+msgstr "Wartość"
+
+msgid "Warning: the PLATES section differs from the COLUMNS table (file edited?). COLUMNS values are used."
+msgstr "Uwaga: sekcja PLATES różni się od tabeli COLUMNS — plik był edytowany? Użyto wartości z COLUMNS."
+
+msgid "Written"
+msgstr "Zapisano"
+
+msgid "bottom, %B"
+msgstr "dół, %B"
+
+msgid "c.v. % B0"
+msgstr "c.v. % B0"
+
+msgid "c.v. % NSB"
+msgstr "c.v. % NSB"
+
+msgid "c.v. % Total"
+msgstr "c.v. % Totale"
+
+msgid "cpm ≤ NSB (above curve, > max)"
+msgstr "cpm ≤ NSB (powyżej krzywej, > max)"
+
+msgid "cpm ≥ B0 (below curve, < LoD)"
+msgstr "cpm ≥ B0 (poniżej krzywej, < LoD)"
+
+msgid "excluded manually"
+msgstr "wykluczona ręcznie"
+
+msgid "fail"
+msgstr "BŁĄD"
+
+msgid "log-logit (workbook)"
+msgstr "log-logit (arkusz)"
+
+msgid "log-logit linearity"
+msgstr "liniowość log-logit"
+
+msgid "log-logit weighted"
+msgstr "log-logit ważony"
+
+msgid "log-logit, least squares (as in the workbook)"
+msgstr "log-logit, najmniejsze kwadraty (jak w arkuszu)"
+
+msgid "log-logit, weighted (Poisson counting error)"
+msgstr "log-logit, ważony (błąd zliczeń Poissona)"
+
+msgid "n/a"
+msgstr "b.d."
+
+msgid "no curve"
+msgstr "brak krzywej"
+
+msgid "no result:"
+msgstr "bez wyniku:"
+
+msgid "pass"
+msgstr "OK"
+
+msgid "run issues:"
+msgstr "problemy pomiaru:"
+
+msgid "samples"
+msgstr "prób"
+
+msgid "slope"
+msgstr "nachylenie"
+
+msgid "suggested outlier"
+msgstr "sugerowany odstający"
+
+msgid "top, %B"
+msgstr "góra, %B"
+
+msgid "with warnings:"
+msgstr "z ostrzeżeniem:"
+
+msgid "|r| of regression"
+msgstr "|r| regresji"
+
+msgid "Sample label"
+msgstr "Oznaczenie próby"
+
+msgid "Tube no."
+msgstr "Nr probówki"
+
+# QC history
+
+msgid "B0, mean cpm"
+msgstr "B0, średnie cpm"
+
+msgid "Control"
+msgstr "Kontrola"
+
+msgid "Different curve models in one chart:"
+msgstr "Różne modele krzywej na jednym wykresie:"
+
+msgid "Different units in one chart:"
+msgstr "Różne jednostki na jednym wykresie:"
+
+msgid "ED20"
+msgstr "ED20"
+
+msgid "ED50"
+msgstr "ED50"
+
+msgid "ED80"
+msgstr "ED80"
+
+msgid "Four consecutive values beyond 1 SD on the same side"
+msgstr "Cztery kolejne wartości poza 1 SD po tej samej stronie"
+
+msgid "No SD yet: at least 2 different values are needed (baseline or fixed target)."
+msgstr "Brak SD: potrzebne są co najmniej 2 różne wartości (okres bazowy lub stały cel)."
+
+msgid "No Westgard rule violated."
+msgstr "Żadna reguła Westgarda nie została naruszona."
+
+msgid "One value beyond 2 SD (warning)"
+msgstr "Jedna wartość poza 2 SD (ostrzeżenie)"
+
+msgid "One value beyond 3 SD"
+msgstr "Jedna wartość poza 3 SD"
+
+msgid "QC failed"
+msgstr "Niespełnione QC"
+
+msgid "Runs with a value:"
+msgstr "Pomiary z wartością:"
+
+msgid "Several analytes in one chart: choose one analyte."
+msgstr "Kilka oznaczeń na jednym wykresie: wybierz jedno oznaczenie."
+
+msgid "Slope b"
+msgstr "Nachylenie b"
+
+msgid "Target:"
+msgstr "Cel:"
+
+msgid "Ten consecutive values on the same side of the mean"
+msgstr "Dziesięć kolejnych wartości po tej samej stronie średniej"
+
+msgid "Total, mean cpm"
+msgstr "Total, średnie cpm"
+
+msgid "Two consecutive values beyond 2 SD on the same side"
+msgstr "Dwie kolejne wartości poza 2 SD po tej samej stronie"
+
+msgid "Two consecutive values more than 4 SD apart"
+msgstr "Dwie kolejne wartości różniące się o ponad 4 SD"
+
+msgid "Westgard rules"
+msgstr "Reguły Westgarda"
+
+msgid "fixed target"
+msgstr "stały cel"
+
+msgid "runs in the baseline:"
+msgstr "pomiarów w okresie bazowym:"
+
+msgid "All analytes"
+msgstr "Wszystkie oznaczenia"
+
+msgid "(no analyte)"
+msgstr "(bez oznaczenia)"
+
+msgid "QC history: added"
+msgstr "Historia QC: dodano"
+
+msgid "updated"
+msgstr "zaktualizowano"
+
+msgid "Some files could not be added:"
+msgstr "Nie udało się dodać niektórych plików:"
+
+msgid "Enter a whole number of runs, or a mean and an SD greater than 0."
+msgstr "Podaj liczbę całkowitą pomiarów albo średnią i SD większe od 0."
+
+# Native PDF export
+
+msgid "Page"
+msgstr "Strona"
+
+# Charts
+
+msgid "Readout error of the standards"
+msgstr "Błąd odczytu krzywej kalibracyjnej"
+
+msgid "Standard point (dose)"
+msgstr "Punkt krzywej wzorcowej (dawka)"
+
+msgid "Difference [%]"
+msgstr "Różnica [%]"
+
+msgid "excluded on the chart"
+msgstr "wykluczona na wykresie"
+
+msgid "Excluded tube"
+msgstr "Wykluczono probówkę"
+
+msgid "Included tube"
+msgstr "Przywrócono probówkę"
