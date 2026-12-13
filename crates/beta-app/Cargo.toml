@@ -6,6 +6,7 @@ edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
 license.workspace = true
+repository.workspace = true
 default-run = "beta-examination"
 
 [[bin]]
@@ -36,3 +37,7 @@ out-dir = "../../target/packages"
 binaries-dir = "../../target/release"
 before-packaging-command = "cargo build --release -p beta-app"
 binaries = [{ path = "beta-examination", main = true }]
+
+# Runtime libraries of the .deb (X11/Wayland keyboard handling is loaded at run time).
+[package.metadata.packager.deb]
+depends = ["libfontconfig1", "libfreetype6", "libxkbcommon0", "libxkbcommon-x11-0"]

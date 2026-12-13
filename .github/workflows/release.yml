@@ -1,8 +1,14 @@
 name: Release
 
+# Started by hand (Actions → Release → Run workflow) for an existing tag, e.g. to add the
+# macOS build. Linux and Windows artifacts are normally published from a Linux machine with
+# scripts/release.sh, which creates the tag; this workflow does not run on tags by itself.
 on:
-  push:
-    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, e.g. v0.1.0"
+        required: true
 
 permissions:
   contents: write
@@ -20,6 +26,8 @@ jobs:
           - os: macos-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ runner.os == 'macOS' && 'x86_64-apple-darwin,aarch64-apple-darwin' || '' }}
@@ -38,12 +46,13 @@ jobs:
           cargo build --release -p beta-cli
           mkdir -p target/packages
           if [ "$RUNNER_OS" = "Windows" ]; then
-            7z a "target/packages/beta-cli-${{ github.ref_name }}-windows.zip" ./target/release/beta-cli.exe
+            7z a "target/packages/beta-cli-${{ inputs.tag }}-windows.zip" ./target/release/beta-cli.exe
           else
-            tar czf "target/packages/beta-cli-${{ github.ref_name }}-$(echo $RUNNER_OS | tr A-Z a-z).tar.gz" -C target/release beta-cli
+            tar czf "target/packages/beta-cli-${{ inputs.tag }}-$(echo $RUNNER_OS | tr A-Z a-z).tar.gz" -C target/release beta-cli
           fi
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ inputs.tag }}
           files: |
             target/packages/*.AppImage
             target/packages/*.deb

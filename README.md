@@ -165,11 +165,40 @@ Main options (`beta-cli --help`, `beta-cli history --help` for all):
 
 ## Installing
 
-Tagged releases (`v*`) build installers on GitHub Actions
-(`.github/workflows/release.yml`): AppImage and `.deb` for Linux, NSIS `.exe` and `.msi` for
-Windows, `.app` and `.dmg` for macOS, plus a CLI archive per platform. Installers are not
-code-signed yet, so Windows SmartScreen and macOS Gatekeeper ask for confirmation on first
-start.
+Download the latest build from [Releases](https://github.com/Emil-Wozniak-Shared/beta-examination/releases):
+
+| File | System |
+|---|---|
+| `beta-examination_<version>_amd64.deb` | Debian, Ubuntu, Mint (`sudo apt install ./beta-examination_*.deb`) |
+| `beta-examination-<version>-1-x86_64.pkg.tar.zst` | Arch Linux, Manjaro (`sudo pacman -U beta-examination-*.pkg.tar.zst`) |
+| `beta-examination_<version>_x86_64.AppImage` | any Linux (`chmod +x` and run) |
+| `beta-examination-<version>-windows-x64.zip` | Windows 10/11, portable: unzip and start `beta-examination.exe` |
+| `beta-cli-<version>-linux-x86_64.tar.gz` | command-line tool for Linux (the Windows zip contains `beta-cli.exe`) |
+| `SHA256SUMS` | checksums (`sha256sum -c SHA256SUMS --ignore-missing`) |
+
+The programs are not code-signed yet, so Windows SmartScreen asks for confirmation on first
+start ("More info" → "Run anyway").
+
+### Publishing a release
+Releases are built on a Linux machine and published with one script:
+```sh
+# 1. set the new version in Cargo.toml ([workspace.package] version), commit, push
+# 2. build everything and publish v<version> on GitHub
+scripts/release.sh               # or --draft, --build-only, --skip arch,windows, --help
+```
+It builds the Linux binaries in an Ubuntu 22.04 container (glibc 2.35, so they run on all
+current distributions), packs them as `.deb`, AppImage and an Arch package (`makepkg`),
+cross-builds the Windows zip, writes `SHA256SUMS`, and creates the GitHub release with notes
+generated from the commits (or re-uploads the files if the release exists). Artifacts are
+kept in `dist/v<version>/`.
+
+Needs `podman` (or `docker`), `makepkg`, `clang` + `lld`, `cargo-xwin` (see
+[Windows build on Linux](#windows-build-on-linux)) and the GitHub CLI logged in
+(`gh auth login`). The first run builds the container image and takes longer.
+
+A macOS build (`.app`, `.dmg`) needs a Mac: run the *Release* workflow by hand on GitHub
+(Actions → Release → Run workflow, with the tag). It also adds an NSIS installer and `.msi`
+for Windows.
 
 ---
 
@@ -184,7 +213,7 @@ start.
 
 ### Build and run
 ```sh
-git clone <repository> beta-examination && cd beta-examination
+git clone https://github.com/Emil-Wozniak-Shared/beta-examination.git && cd beta-examination
 
 cargo run --release -p beta-app                     # the GUI (binary "beta-examination")
 cargo run --release -p beta-app -- run.txt          # the GUI, opening a file
@@ -199,6 +228,21 @@ cargo install cargo-packager --locked
 cd crates/beta-app && cargo packager --release      # output in target/packages/
 ```
 
+### Windows build on Linux
+A portable Windows zip (`beta-examination.exe`, `beta-cli.exe`, licences) can be cross-built
+on Linux with [cargo-xwin](https://github.com/rust-cross/cargo-xwin); no root rights are
+needed, only `clang` and `lld`:
+```sh
+rustup target add x86_64-pc-windows-msvc
+cargo install cargo-xwin --locked
+scripts/package-windows.sh        # → target/packages/beta-examination-<version>-windows-x64.zip
+```
+On first use cargo-xwin downloads the Microsoft CRT and Windows SDK libraries into
+`~/.cache/cargo-xwin`, which accepts Microsoft's licence for them. The C runtime is linked
+statically, so the program needs no Visual C++ redistributable. Unzip and start
+`beta-examination.exe`. You can test it under Wine:
+`wine beta-examination.exe`.
+
 ---
 
 ## Development
@@ -211,6 +255,8 @@ cd crates/beta-app && cargo packager --release      # output in target/packages/
 | `crates/beta-cli` | Command-line tool `beta-cli` |
 | `crates/beta-app` | Slint desktop app `beta-examination` (`ui/*.slint`, `src/`) |
 | `lang/` | Translations: `beta-app.pot` template and `<code>/LC_MESSAGES/beta-app.po` |
+| `scripts/release.sh` | Builds all release artifacts and publishes them to GitHub (`scripts/release/`: container) |
+| `scripts/package-windows.sh` | Windows zip cross-built on Linux |
 | `docs/results/` | Real counter files used as fixtures (never modify them) |
 | `tests/fixtures/` | Copies of selected runs for tests |
 

@@ -2,3 +2,6 @@
 **/*.rs.bk
 *.beta.json.bak
 .DS_Store
+__pycache__/
+*.pyc
+/dist
